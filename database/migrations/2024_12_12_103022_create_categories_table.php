@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
-            $table->text('name');
             $table->foreignId('store_id')->constrained('stores');
+            $table->text('name');
             $table->timestamps();
             $table->softDeletes();
         });
