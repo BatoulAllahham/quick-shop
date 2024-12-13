@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('status', function (Blueprint $table) {
             $table->id();
-            $table-> enum("product_status", array_column(Roles::cases(), 'value'));
+            $table-> enum("product_status", array_column(\App\Enums\Product_status::cases(), 'value'));
             $table->text('name');
             $table->timestamps();
         });
