@@ -18,7 +18,7 @@ return new class extends Migration
             $table->dateTime('end_date');
             $table->float('longitude');
             $table->float('latitude');
-            $table->string('address_description');
+            $table->text('address_description');
             $table->float('commission');
             $table->timestamps();
             $table->softDeletes();

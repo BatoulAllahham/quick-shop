@@ -15,7 +15,7 @@ return new class extends Migration
             $table->foreignId('order_id')->constrained('orders');
             $table->foreignId('product_id')->constrained('products');
             $table->foreignId('product_option_id')->constrained('product_options');
-            $table->text('note');
+            $table->text('note')->nullable();
             $table->float('price');
             $table->integer('quantity');
             $table->timestamps();
