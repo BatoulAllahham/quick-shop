@@ -17,6 +17,7 @@ return new class extends Migration
             $table->enum("is_shown", array_column(ProductStatus::cases(), 'value'));            $table->text('image');
             $table->text('name');
             $table->text('description');
+            $table->text('image');
             $table->foreignId('category_id')->constrained('categories');
             $table->timestamps();
             $table->softDeletes();
