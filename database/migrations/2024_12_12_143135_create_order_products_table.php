@@ -11,12 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('table_addresses', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId("user_is")->constrained('users');
-            $table->float('longitude');
-            $table->float('latitude');
+        Schema::create('table_order_products', function (Blueprint $table) {
+            $table->foreignId('order_id')->constrained('orders');
+            $table->foreignId('product_id')->constrained('products');
+            $table->foreignId('product_option_id')->constrained('product_options');
             $table->text('note');
+            $table->float('price');
+            $table->integer('quantity');
             $table->timestamps();
             $table->softDeletes();
         });
@@ -27,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('table_addresses');
+        Schema::dropIfExists('table_order_products');
     }
 };

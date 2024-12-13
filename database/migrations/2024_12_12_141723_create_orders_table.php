@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignId('address_id')->constrained('addresses');
             $table->foreignId('store_id')->constrained('stores');
             $table->id('driver_id');
-            $table->string('total_price');
+            $table->float('total_price');
             $table->float('commission');
             $table->float('driver_charge');
             $table->foreignId('status_id')->constrained('status');
