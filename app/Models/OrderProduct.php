@@ -9,6 +9,14 @@ class OrderProduct extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'order_id',
+        'product_id',
+        'product_option_id',
+        'price',
+        'quantity',
+    ];
+
     public function orederProduct()
     {
         return $this->belongsTo(Product::class);

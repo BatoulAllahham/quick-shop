@@ -8,6 +8,15 @@ use Illuminate\Database\Eloquent\Model;
 class ProductOption extends Model
 {
     use HasFactory;
+    protected $fillable = [
+        'product_id',
+        'product_option_id',
+        'name',
+        'quantity',
+        'price',
+
+    ];
+
 
     public function product()
     {

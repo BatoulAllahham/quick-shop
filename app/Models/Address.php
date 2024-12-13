@@ -9,6 +9,13 @@ class Address extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'user_id',
+        'longitude',
+        'latitude',
+    ];
+
+
     public function user()
     {
         return $this->belongsTo(User::class);

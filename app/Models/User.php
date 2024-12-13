@@ -25,7 +25,7 @@ class User extends Authenticatable
         return $this->hasMany(Address::class);
     }
 
-    public function favourites()
+    public function favorites()
     {
         return $this->hasMany(Favourite::class);
     }
@@ -43,7 +43,6 @@ class User extends Authenticatable
         'email',
         'phone',
         'birth_date',
-        'image',
         'password',
     ];
 
