@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('stores', function (Blueprint $table) {
             $table->id();
             $table->text('company_name');
-            $table->dateTime('start_date');
-            $table->dateTime('end_date');
+            $table->dateTime('start_working_date');
+            $table->dateTime('end_working_date');
             $table->float('longitude');
             $table->float('latitude');
             $table->text('address_description');

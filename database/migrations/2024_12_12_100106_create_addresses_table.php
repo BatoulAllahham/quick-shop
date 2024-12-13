@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId("user_id")->constrained('users');
             $table->float('longitude');
             $table->float('latitude');
-            $table->text('note');
+            $table->text('note')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });
