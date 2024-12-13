@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('table_order_products', function (Blueprint $table) {
+        Schema::create('order_products', function (Blueprint $table) {
             $table->foreignId('order_id')->constrained('orders');
             $table->foreignId('product_id')->constrained('products');
             $table->foreignId('product_option_id')->constrained('product_options');

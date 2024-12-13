@@ -11,9 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('table_products', function (Blueprint $table) {
+        Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->foreignId('product_status')->constrained('product_status');
+            $table->text('image_path');
+            $table->text('name');
+            $table->text('description');
             $table->foreignId('category_id')->constrained('categories');
             $table->timestamps();
             $table->softDeletes();

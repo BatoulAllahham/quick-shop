@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('table_orders', function (Blueprint $table) {
+        Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users');
             $table->foreignId('address_id')->constrained('addresses');
@@ -22,7 +22,6 @@ return new class extends Migration
             $table->float('driver_charge');
             $table->foreignId('status_id')->constrained('status');
             $table->dateTime('start_date');
-            $table->dateTime('end_date');
             $table->dateTime('out_to_delivery_date');
             $table->dateTime('arrived_to_delivery_date');
             $table->timestamps();

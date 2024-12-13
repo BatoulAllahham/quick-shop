@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('table_stores', function (Blueprint $table) {
+        Schema::create('stores', function (Blueprint $table) {
             $table->id();
-            $table->string('company_name');
+            $table->text('company_name');
             $table->dateTime('start_date');
             $table->dateTime('end_date');
             $table->float('longitude');

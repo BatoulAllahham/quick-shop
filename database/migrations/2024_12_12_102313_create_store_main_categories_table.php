@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('table_store_main_categories', function (Blueprint $table) {
+        Schema::create('store_main_categories', function (Blueprint $table) {
             $table->foreignId('category_id')->constrained('main_categories');
             $table->foreignId('store_id')->constrained('stores');
             $table->timestamps();

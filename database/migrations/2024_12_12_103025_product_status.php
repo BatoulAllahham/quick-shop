@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('status', function (Blueprint $table) {
             $table->id();
+            $table-> enum("product_status", array_column(Roles::cases(), 'value'));
             $table->text('name');
             $table->timestamps();
-            $table->softDeletes();
         });
     }
 

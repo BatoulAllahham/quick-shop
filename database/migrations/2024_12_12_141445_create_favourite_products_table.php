@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('table_favourite_products', function (Blueprint $table) {
+        Schema::create('favourite_products', function (Blueprint $table) {
             $table->foreignId('product_id')->constrained('products');
             $table->foreignId('user_id')->constrained('users');
             $table->timestamps();
