@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Store extends Model
 {
@@ -18,7 +20,7 @@ class Store extends Model
         'commission',
     ];
 
-    public function mainCategory()
+    public function mainCategory() : BelongsToMany
     {
         return $this->belongsToMany(MainCategory::class);
     }
@@ -28,7 +30,7 @@ class Store extends Model
 //        return $this->hasMany(Product::class);
 //    }
 
-    public function categories()
+    public function categories() : HasMany
     {
         return $this->hasMany(Category::class);
     }
