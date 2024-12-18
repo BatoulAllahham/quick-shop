@@ -15,7 +15,7 @@ class Product extends Model
         'description',
         'image',
         'category_id',
-        'is_shown',
+        'is_show',
     ];
 
 
