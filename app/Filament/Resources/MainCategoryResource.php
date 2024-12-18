@@ -6,9 +6,13 @@ use App\Filament\Resources\MainCategoryResource\Pages;
 use App\Filament\Resources\MainCategoryResource\RelationManagers;
 use App\Models\MainCategory;
 use Filament\Forms;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Tables\Columns;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
@@ -23,8 +27,11 @@ class MainCategoryResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('name')
-                    ->required(),
+                TextInput::make('name')
+                    ->translatable(true, null, [
+                        'en' => ['required', 'string', 'max:255'],
+                        'ar' => ['nullable', 'string', 'max:255'],
+                    ]),
             ]);
     }
 
@@ -32,9 +39,12 @@ class MainCategoryResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name'),
-                Tables\Columns\TextColumn::make('created_at')->dateTime(),
-                Tables\Columns\TextColumn::make('updated_at')->dateTime(),
+                TextColumn::make('name')
+                    ->label(trans('app.name'))
+                    ->searchable(),
+                TextColumn::make('created_at')
+                    ->sortable()
+                    ->dateTime(),
             ])
             ->filters([
                 //
