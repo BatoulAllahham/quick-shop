@@ -1,0 +1,13 @@
+stages:
+  - deploy
+
+deploy-main:
+  only:
+    - main
+  stage: deploy
+  environment:
+    name: main
+    url: https://quick-shop.alllahhham.com
+  script:
+    - cd /var/www/vhost/quick-shop && git stash && git stash clear && git checkout main && git pull origin main
+    - cd /var/www/vhost/quick-shop && composer install; php artisan optimize:clear; php artisan migrate"
