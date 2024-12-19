@@ -10,4 +10,4 @@ deploy-main:
     url: https://quick-shop.alllahhham.com
   script:
     - cd /var/www/vhosts/quick-shop && git stash && git stash clear && git checkout main && git pull origin main
-    - cd /var/www/vhosts/quick-shop && composer install; php artisan optimize:clear; php artisan migrate
+    - cd /var/www/vhosts/quick-shop && composer install --ignore-platform-reqs; php artisan optimize:clear; php artisan migrate
