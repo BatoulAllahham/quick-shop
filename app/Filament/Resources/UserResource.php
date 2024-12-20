@@ -51,13 +51,13 @@ class UserResource extends Resource
                 TextInput::make('phone')
                     ->label(trans('app.phone'))
                     ->tel()
-                    ->unique()
+                    ->unique(ignoreRecord: true)
                     ->required(),
                 TextInput::make('email')
                     ->label(trans('app.email'))
                     ->email()
                     ->required()
-                    ->unique(),
+                    ->unique(ignoreRecord: true),
                 Forms\Components\DatePicker::make('birth_date')
                     ->label(trans('app.date_of_birth'))
                     ->required()
@@ -83,6 +83,9 @@ class UserResource extends Resource
                     ->searchable(),
                 TextColumn::make('email')
                     ->label(trans('app.email'))
+                    ->searchable(),
+                TextColumn::make('role')
+                    ->label(trans('app.role'))
                     ->searchable(),
                 TextColumn::make('birth_date')
                     ->date()
