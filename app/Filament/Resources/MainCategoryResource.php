@@ -21,7 +21,26 @@ class MainCategoryResource extends Resource
 {
     protected static ?string $model = MainCategory::class;
 
+    protected static ?string $navigationGroup = "products";
+
+    protected static ?int $navigationSort = 1;
+
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+
+    public static function getNavigationLabel(): string
+    {
+        return trans('sidebar.main_categories');
+    }
+
+    public static function getPluralLabel(): ?string
+    {
+        return trans('sidebar.main_categories');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return trans('sidebar.main_category');
+    }
 
     public static function form(Form $form): Form
     {
@@ -50,8 +69,10 @@ class MainCategoryResource extends Resource
                 //
             ])
             ->actions([
-                Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make(),
+                Tables\Actions\EditAction::make()
+                    ->label(''),
+                Tables\Actions\DeleteAction::make()
+                    ->label(''),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([

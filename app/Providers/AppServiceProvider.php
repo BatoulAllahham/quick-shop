@@ -23,6 +23,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Filament::registerNavigationGroups([
             'users' => NavigationGroup::make(fn() => __('sidebar.users_management')),
+            'products' => NavigationGroup::make(fn() => __('sidebar.products_management')),
         ]);
     }
 }
