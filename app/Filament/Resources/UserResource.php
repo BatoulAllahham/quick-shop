@@ -4,46 +4,70 @@ namespace App\Filament\Resources;
 
 
 use App\Filament\Resources\UserResource\Pages;
-use App\Filament\Resources\UserResource\RelationManagers;
 use App\Models\User;
 use Filament\Forms;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class UserResource extends Resource
 {
     protected static ?string $model = User::class;
 
+    protected static ?string $navigationGroup = "users";
+
+    protected static ?int $navigationSort = 1;
+
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+
+    public static function getNavigationLabel(): string
+    {
+        return trans('sidebar.admins');
+    }
+
+    public static function getPluralLabel(): ?string
+    {
+        return trans('sidebar.admins');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return trans('sidebar.admin');
+    }
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('name')
+                TextInput::make('name')
+                    ->label(trans('app.name'))
                     ->required()
                     ->maxLength(255),
-                Forms\Components\TextInput::make('phone')
-                    ->label('Phone number')
+                TextInput::make('phone')
+                    ->label(trans('app.phone'))
                     ->tel()
+                    ->unique()
                     ->required(),
-                Forms\Components\TextInput::make('email')
-                    ->label('Email address')
+                TextInput::make('email')
+                    ->label(trans('app.email'))
                     ->email()
                     ->required()
-                    ->maxLength(255),
-                Forms\Components\DatePicker::make('date_of_birth')
+                    ->unique(),
+                Forms\Components\DatePicker::make('birth_date')
+                    ->label(trans('app.date_of_birth'))
                     ->required()
                     ->maxDate(now()),
-                Forms\Components\TextInput::make('password')
-                    ->label('Password')
+                TextInput::make('password')
+                    ->label(trans('app.password'))
+                    ->password()
                     ->required(),
-                Forms\Components\FileUpload::make('image'),
+                FileUpload::make('image')
+                    ->disk('public'),
             ]);
     }
 
@@ -51,19 +75,32 @@ class UserResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name'),
-                Tables\Columns\TextColumn::make('phone'),
-                Tables\Columns\TextColumn::make('email'),
-                Tables\Columns\TextColumn::make('date_of_birth'),
-                Tables\Columns\ImageColumn::make('image'),
-
+                TextColumn::make('name')
+                    ->label(trans('app.name'))
+                    ->searchable(),
+                TextColumn::make('phone')
+                    ->label(trans('app.phone'))
+                    ->searchable(),
+                TextColumn::make('email')
+                    ->label(trans('app.email'))
+                    ->searchable(),
+                TextColumn::make('birth_date')
+                    ->date()
+                    ->sortable()
+                    ->label(trans('app.date_of_birth')),
+                ImageColumn::make('image')
+                    ->label(trans('app.image'))
+                    ->disk('public')
+                    ->circular(),
             ])
             ->filters([
                 //
             ])
             ->actions([
-                Tables\Actions\DeleteAction::make(),
-                Tables\Actions\EditAction::make(),
+                Tables\Actions\DeleteAction::make()
+                    ->label(''),
+                Tables\Actions\EditAction::make()
+                    ->label(''),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
