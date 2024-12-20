@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Enums\Roles;
 use App\Filament\Resources\StoreResource\Pages;
+use App\Models\MainCategory;
 use App\Models\Store;
 use Filament\Forms;
 use Filament\Forms\Components\Repeater;
@@ -97,6 +98,11 @@ class StoreResource extends Resource
                         Forms\Components\TextInput::make('commission')
                             ->required()
                             ->label(trans('app.commission')),
+                        Forms\Components\Select::make('main_category')
+                            ->relationship('mainCategories')
+                            ->options(MainCategory::query()->get()->pluck('name', 'id')->toArray())
+                            ->searchable()
+                            ->multiple(),
                     ])
             ]);
     }
