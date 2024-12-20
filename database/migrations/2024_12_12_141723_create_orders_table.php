@@ -17,13 +17,12 @@ return new class extends Migration {
             $table->foreignId('store_id')->constrained('stores');
             $table->foreignId('status_id')->constrained('statuses');
             $table->foreignId('driver_id')->nullable()->constrained('drivers');
-            $table->float('total_price');
+            $table->float('total');
             $table->float('commission');
             $table->float('driver_charge')->nullable();
             $table->dateTime('being_prepared_date')->nullable();
             $table->dateTime('ready_date')->nullable();
             $table->dateTime('out_to_delivery_date')->nullable();
-            $table->dateTime('being_delivered')->nullable();
             $table->dateTime('delivered_date')->nullable();
             $table->timestamps();
             $table->softDeletes();

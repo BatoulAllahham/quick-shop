@@ -13,10 +13,9 @@ return new class extends Migration {
         Schema::create('drivers', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('email')->unique();
             $table->string('phone')->unique();
-            $table->float('longitude');
             $table->float('latitude');
+            $table->float('longitude');
             $table->timestamps();
             $table->softDeletes();
         });

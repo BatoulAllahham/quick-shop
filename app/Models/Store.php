@@ -7,40 +7,40 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Store extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $fillable = [
         'user_id',
         'company_name',
         'start_working_date',
         'end_working_date',
-        'longitude',
         'latitude',
+        'longitude',
         'address_description',
         'commission',
     ];
 
-
-    public function user() : BelongsTo
+    public function user() : HasOne
     {
-        return $this->belongsTo(Store::class);
+        return $this->hasOne(Store::class, 'user_id');
     }
     public function mainCategory() : BelongsToMany
     {
-        return $this->belongsToMany(MainCategory::class);
-    }
-
-    public function products() : HasMany
-    {
-        return $this->hasMany(Product::class);
+        return $this->belongsToMany(MainCategory::class, 'store_main_categories');
     }
 
     public function categories() : HasMany
     {
-        return $this->hasMany(Category::class);
+        return $this->hasMany(Category::class, 'store_id');
     }
 
+    public function products() : HasMany
+    {
+        return $this->hasMany(Product::class, 'store_id');
+    }
 }

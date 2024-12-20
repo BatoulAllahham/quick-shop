@@ -2,15 +2,14 @@
 
 namespace App\Models;
 
- use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\Roles;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
- use Illuminate\Database\Eloquent\Relations\BelongsTo;
- use Illuminate\Database\Eloquent\Relations\HasMany;
- use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
-use Ramsey\Uuid\Codec\OrderedTimeCodec;
 
 class User extends Authenticatable
 {
@@ -22,59 +21,42 @@ class User extends Authenticatable
         'phone',
         'birth_date',
         'password',
+        'image',
+        'fcm_token',
     ];
 
-    public function store() : BelongsTo
-    {
-        return $this->belongsTo(User::class);
-    }
-
-    public function orders() : HasMany
-    {
-        return $this->hasMany(Order::class);
-    }
-
-    public function addresses() : HasMany
-    {
-        return $this->hasMany(Address::class);
-    }
-
-    public function favorites() : HasMany
-    {
-        return $this->hasMany(Favourite::class);
-    }
-
-
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
-
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var array<int, string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * The attributes that should be cast.
-     *
-     * @var array<string, string>
-     */
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
+        'role' => Roles::class,
     ];
 
 
+    public function store(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function addresses(): HasMany
+    {
+        return $this->hasMany(Address::class, 'user_id');
+    }
+
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class, '');
+    }
 
 
+    public function favorites(): HasMany
+    {
+        return $this->hasMany(Favourite::class);
+    }
 
 
 }

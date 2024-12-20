@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('addresses', function (Blueprint $table) {
             $table->id();
             $table->foreignId("user_id")->constrained('users');
-            $table->float('longitude');
             $table->float('latitude');
+            $table->float('longitude');
             $table->text('note')->nullable();
             $table->timestamps();
             $table->softDeletes();

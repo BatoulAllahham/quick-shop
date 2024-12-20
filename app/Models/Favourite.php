@@ -11,17 +11,16 @@ class Favourite extends Model
     use HasFactory;
 
     protected $fillable = [
-        'product_id',
-        'user_id',
+        'product_id', 'user_id',
     ];
 
     public function user() : BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function products() : BelongsTo
+    public function product() : BelongsTo
     {
-        return $this->belongsTo(Product::class);
+        return $this->belongsTo(Product::class, 'product_id');
     }
 }
