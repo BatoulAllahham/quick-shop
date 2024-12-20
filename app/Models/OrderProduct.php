@@ -5,10 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class OrderProduct extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $fillable = [
         'order_id',
@@ -16,10 +17,21 @@ class OrderProduct extends Model
         'product_option_id',
         'price',
         'quantity',
+        'note',
     ];
 
-    public function orederProduct() : BelongsTo
+    public function order(): BelongsTo
     {
-        return $this->belongsTo(Product::class);
+        return $this->belongsTo(Order::class, 'order_id');
+    }
+
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(Order::class, 'product_id');
+    }
+
+    public function options(): BelongsTo
+    {
+        return $this->belongsTo(Order::class, 'product_option_id');
     }
 }

@@ -5,28 +5,36 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\Translatable\HasTranslations;
 
 class Product extends Model
 {
-    use HasFactory;
+    use HasFactory, HasTranslations, SoftDeletes;
 
     protected $fillable = [
-        'name',
-        'description',
-        'image',
-        'category_id',
-        'is_show',
+        'store_id', 'category_id', 'name', 'description', 'image', 'is_show',
     ];
 
 
-    public function store() : BelongsTo
+    public $translatable = [
+        'name', 'description',
+    ];
+
+    public function store(): BelongsTo
     {
-        return $this->belongsTo(Store::class);
+        return $this->belongsTo(Store::class, 'store_id');
     }
 
-    public function category() : BelongsTo
+    public function category(): BelongsTo
     {
-        return $this->belongsTo(Category::class);
+        return $this->belongsTo(Category::class, 'category_id');
+    }
+
+    public function options(): HasMany
+    {
+        return $this->hasMany(ProductOption::class, 'product_id');
     }
 
 }
