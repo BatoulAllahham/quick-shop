@@ -16,7 +16,7 @@ return new class extends Migration {
             $table->string('name');
             $table->string('email')->unique();
             $table->string('phone')->unique();
-            $table->dateTime('birth_date');
+            $table->date('birth_date')->nullable();
             $table->enum("role", array_column(Roles::cases(), 'value'));
             $table->string("image")->nullable();
             $table->string("fcm_token")->nullable();

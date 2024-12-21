@@ -12,10 +12,10 @@ return new class extends Migration {
     {
         Schema::create('stores', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->index()->constrained('users');
+            $table->foreignId('user_id')->nullable()->index()->constrained('users');
             $table->text('company_name');
-            $table->dateTime('start_working_date');
-            $table->dateTime('end_working_date');
+            $table->time('start_working_date');
+            $table->time('end_working_date');
             $table->float('latitude');
             $table->float('longitude');
             $table->text('address_description');

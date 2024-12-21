@@ -9,10 +9,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\Translatable\HasTranslations;
 
 class Store extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, HasTranslations;
 
     protected $fillable = [
         'user_id',
@@ -25,11 +26,15 @@ class Store extends Model
         'commission',
     ];
 
-    public function user() : HasOne
+    public $translatable = [
+        'company_name'
+    ];
+
+    public function user() : BelongsTo
     {
-        return $this->hasOne(Store::class, 'user_id');
+        return $this->belongsTo(User::class, 'user_id'); // Ensure the correct foreign key is referenced
     }
-    public function mainCategory() : BelongsToMany
+    public function mainCategories() : BelongsToMany
     {
         return $this->belongsToMany(MainCategory::class, 'store_main_categories');
     }

@@ -10,5 +10,10 @@ return [
     'address_description'=>"العنوان",
     'note'=>"ملاحظة",
     'description'=>"الوصف",
+    'commission'=>"العمولة",
+    'latitude'=>"خط العرض",
+    'longitude'=>"خط الطول",
+    'start_working_date'=>"نفتح عند الساعة",
+    'end_working_date'=>"نغلق عند الساعة"
 
 ];
