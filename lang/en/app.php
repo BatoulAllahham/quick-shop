@@ -14,7 +14,18 @@ return [
     'latitude'=>"Latitude",
     'longitude'=>"Longitude",
     'start_working_date'=>"Opens at",
-    'end_working_date'=>"Closes at"
+    'end_working_date'=>"Closes at",
+    'store'=>"Store",
+    'stores'=>"Stores",
+    'product'=>"Product",
+    'products'=>"Products",
+    'image'=>"Image",
+    'is_show'=>"Available",
+    'price'=>"Price",
+    'quantity'=>"Quantity",
+    'option'=>"Option",
+    'category'=>"Category",
+
 
 
 ];

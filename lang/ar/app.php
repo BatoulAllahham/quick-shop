@@ -14,6 +14,16 @@ return [
     'latitude'=>"خط العرض",
     'longitude'=>"خط الطول",
     'start_working_date'=>"نفتح عند الساعة",
-    'end_working_date'=>"نغلق عند الساعة"
+    'end_working_date'=>"نغلق عند الساعة",
+    'store'=>"المتجر",
+    'stores'=>"المتاجر",
+    'products'=>"المنتجات",
+    'product'=>"المنتج",
+    'image'=>"الصورة",
+    'is_show'=>"متوافر",
+    'price'=>"السعر",
+    'quantity'=>"الكمية",
+    'option'=>"خيارات",
+    'category'=>"الفئة"
 
 ];
