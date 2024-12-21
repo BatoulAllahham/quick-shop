@@ -112,21 +112,21 @@ class StoreResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('company_name')
-                    ->label("cds")
+                    ->label("app.name")
                     ->searchable(),
                 Tables\Columns\TextColumn::make('start_working_date')
-                    ->label("cds")
+                    ->label("app.start_working_date")
                     ->searchable(),
                 Tables\Columns\TextColumn::make('end_working_date')
-                    ->label("cds")
+                    ->label("app.end_working_date")
                     ->searchable(),
 //                Tables\Columns\TextColumn::make('latitude'),
 //                Tables\Columns\TextColumn::make('longitude'),
                 Tables\Columns\TextColumn::make('address_description')
-                    ->label("cds")
+                    ->label("app.address_description")
                     ->searchable(),
                 Tables\Columns\TextColumn::make('commission')
-                    ->label("cds")
+                    ->label("app.commission")
                     ->sortable(),
 
             ])
