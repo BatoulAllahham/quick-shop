@@ -3,7 +3,6 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\CategoryResource\Pages;
-use App\Filament\Resources\CategoryResource\RelationManagers;
 use App\Models\Category;
 use App\Models\Store;
 use Filament\Forms;
@@ -13,8 +12,6 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class CategoryResource extends Resource
 {
@@ -22,6 +19,7 @@ class CategoryResource extends Resource
     protected static ?string $navigationGroup = "products";
 
     protected static ?int $navigationSort = 3;
+
     public static function getNavigationLabel(): string
     {
         return trans('sidebar.categories');
@@ -43,21 +41,21 @@ class CategoryResource extends Resource
     {
         return $form
             ->schema([
-               Forms\Components\Section::make('')
-                   ->columns(2)
-                ->schema([
-                    TextInput::make('name')
-                        ->translatable(true, null, [
-                            'en' => ['required', 'string', 'max:255'],
-                            'ar' => ['nullable', 'string', 'max:255'],
-                        ])
-                        ->label(trans('app.name')),
-                    Forms\Components\Select::make('store_id')
-                        ->label(trans('app.store'))
-                        ->required()
-                        ->searchable()
-                        ->options(Store::all()->pluck('name','id'))
-                ])
+                Forms\Components\Section::make('category')
+                    ->columns(2)
+                    ->schema([
+                        TextInput::make('name')
+                            ->translatable(true, null, [
+                                'en' => ['required', 'string', 'max:255'],
+                                'ar' => ['nullable', 'string', 'max:255'],
+                            ])
+                            ->label(trans('app.name')),
+                        Forms\Components\Select::make('store_id')
+                            ->label(trans('app.store'))
+                            ->required()
+                            ->searchable()
+                            ->options(Store::query()->get()->pluck('company_name', 'id')->toArray())
+                    ])
             ]);
     }
 

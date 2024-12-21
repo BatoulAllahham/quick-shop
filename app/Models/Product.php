@@ -16,7 +16,9 @@ class Product extends Model
     protected $fillable = [
         'store_id', 'category_id', 'name', 'description', 'image', 'is_show',
     ];
-
+    protected $casts = [
+        'is_show' => 'boolean',
+    ];
 
     public $translatable = [
         'name', 'description',
