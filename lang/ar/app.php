@@ -24,6 +24,7 @@ return [
     'price'=>"السعر",
     'quantity'=>"الكمية",
     'option'=>"خيارات",
-    'category'=>"الفئة"
+    'category'=>"الفئة",
+    'crested'=>"أنشئ بنجاح"
 
 ];
