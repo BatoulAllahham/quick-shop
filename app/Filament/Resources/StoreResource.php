@@ -15,6 +15,7 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
 
 class StoreResource extends Resource
 {
@@ -48,30 +49,35 @@ class StoreResource extends Resource
                 Section::make('')
                     ->columns(2)
                     ->schema([
-//                        Forms\Components\Group::make([
-                        TextInput::make('name')
-                            ->label(trans('app.name'))
-                            ->required()
-                            ->maxLength(255),
-                        TextInput::make('phone')
-                            ->label(trans('app.phone'))
-                            ->tel()
-                            ->unique(table: "users", ignoreRecord: true)
-                            ->required(),
-                        TextInput::make('email')
-                            ->label(trans('app.email'))
-                            ->email()
-                            ->required()
-                            ->unique(table: "users", ignoreRecord: true),
-                        TextInput::make('password')
-                            ->label(trans('app.password'))
-                            ->password()
-                            ->required(),
-//                            ])
-//                            ->columnSpanFull()
-//                            ->columns(2)
-//                            ->relationship('user')
-//                            ->visibleOn('create'),
+                        Section::make()
+                            ->relationship('user')
+                            ->columns(2)
+                            ->schema([
+                                TextInput::make('name')
+                                    ->label(trans('app.name'))
+                                    ->required()
+                                    ->maxLength(255),
+                                TextInput::make('phone')
+                                    ->label(trans('app.phone'))
+                                    ->tel()
+                                    ->unique(table: "users", ignoreRecord: true)
+                                    ->required(),
+                                TextInput::make('email')
+                                    ->label(trans('app.email'))
+                                    ->email()
+                                    ->required()
+                                    ->unique(table: "users", ignoreRecord: true),
+                                TextInput::make('password')
+                                    ->label(trans('app.password'))
+                                    ->password()
+                                    ->required(),
+                                Forms\Components\FileUpload::make('image')
+                                    ->required()
+                                    ->disk('public')
+                            ])->mutateRelationshipDataBeforeCreateUsing(function (array $data): array {
+                                $data['role'] = Roles::STORE->value;
+                                return $data;
+                            }),
                         TextInput::make('company_name')
                             ->translatable(true, null, [
                                 'en' => ['required', 'string', 'max:255'],

@@ -38,9 +38,9 @@ class User extends Authenticatable
     ];
 
 
-    public function store(): HasOne
+    public function store(): BelongsTo
     {
-        return $this->hasOne(Store::class, 'user_id', 'id'); // This should reference the correct foreign key
+        return $this->belongsTo(Store::class, 'user_id'); // This should reference the correct foreign key
     }
 
     public function addresses(): HasMany

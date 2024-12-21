@@ -30,11 +30,11 @@ class Store extends Model
         'company_name'
     ];
 
-    public function user() : HasOne
+    public function user() : BelongsTo
     {
-        return $this->hasOne(User::class, 'id', 'user_id'); // Ensure the correct foreign key is referenced
+        return $this->belongsTo(User::class, 'user_id'); // Ensure the correct foreign key is referenced
     }
-    public function mainCategory() : BelongsToMany
+    public function mainCategories() : BelongsToMany
     {
         return $this->belongsToMany(MainCategory::class, 'store_main_categories');
     }
