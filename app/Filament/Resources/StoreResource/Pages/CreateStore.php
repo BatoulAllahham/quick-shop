@@ -20,10 +20,14 @@ class CreateStore extends CreateRecord
 
     protected function handleRecordCreation(array $data): Model
     {
-        $data['user'][0]['role'] = Roles::STORE->value;
-        $user = User::create($data['user'][0]);
+        $userData['name'] = $data['name'];
+        $userData['phone'] = $data['phone'];
+        $userData['email'] = $data['email'];
+        $userData['password'] = $data['password'];
+        $userData['role'] = Roles::STORE->value;
+        $user = User::create($userData);
+        unset($userData['name'], $userData['phone'], $userData['email'], $userData['password']);
         $data['user_id'] = $user->id;
-        unset($data['user']);
         $model = static::getModel()::create($data);
         return $model;
     }

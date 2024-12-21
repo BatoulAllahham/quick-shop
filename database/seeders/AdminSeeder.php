@@ -18,7 +18,7 @@ class AdminSeeder extends Seeder
             'phone' => '+963959948896',
             'email' => 'admin@admin.com',
             'birth_date'=>'2003-05-15 11:00:00',
-            'password' => bcrypt('password'),
+            'password' => 'password',
             'image'=>'',
             'role'=>"admin",
             'fcm_token'=>'',

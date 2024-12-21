@@ -32,7 +32,7 @@ class Store extends Model
 
     public function user() : HasOne
     {
-        return $this->hasOne(Store::class, 'user_id');
+        return $this->hasOne(User::class, 'id', 'user_id'); // Ensure the correct foreign key is referenced
     }
     public function mainCategory() : BelongsToMany
     {

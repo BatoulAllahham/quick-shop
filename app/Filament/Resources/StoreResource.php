@@ -48,32 +48,30 @@ class StoreResource extends Resource
                 Section::make('')
                     ->columns(2)
                     ->schema([
-                        Repeater::make('user')
-                            ->label('')
+//                        Forms\Components\Group::make([
+                        TextInput::make('name')
+                            ->label(trans('app.name'))
+                            ->required()
+                            ->maxLength(255),
+                        TextInput::make('phone')
+                            ->label(trans('app.phone'))
+                            ->tel()
+                            ->unique(table: "users", ignoreRecord: true)
+                            ->required(),
+                        TextInput::make('email')
+                            ->label(trans('app.email'))
+                            ->email()
+                            ->required()
+                            ->unique(table: "users", ignoreRecord: true),
+                        TextInput::make('password')
+                            ->label(trans('app.password'))
+                            ->password()
+                            ->required(),
+//                            ])
+//                            ->columnSpanFull()
+//                            ->columns(2)
 //                            ->relationship('user')
-                            ->schema([
-                                TextInput::make('name')
-                                    ->label(trans('app.name'))
-                                    ->required()
-                                    ->maxLength(255),
-                                TextInput::make('phone')
-                                    ->label(trans('app.phone'))
-                                    ->tel()
-                                    ->unique(table: "users", ignoreRecord: true)
-                                    ->required(),
-                                TextInput::make('email')
-                                    ->label(trans('app.email'))
-                                    ->email()
-                                    ->required()
-                                    ->unique(table: "users", ignoreRecord: true),
-                                TextInput::make('password')
-                                    ->label(trans('app.password'))
-                                    ->password()
-                                    ->required(),
-                            ])
-                            ->visibleOn('create')
-                            ->addable(false)
-                            ->deletable(false),
+//                            ->visibleOn('create'),
                         TextInput::make('company_name')
                             ->translatable(true, null, [
                                 'en' => ['required', 'string', 'max:255'],
