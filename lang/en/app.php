@@ -6,6 +6,7 @@ return [
     'email'=>"Email",
     'password'=>"Password",
     'birth_date'=>"Date of birth",
+    'date_of_birth'=>"Birth Date",
     'company_name'=>"Store Name",
     'address_description'=>"Address Description",
     'note'=>"Address Note",
@@ -26,7 +27,8 @@ return [
     'option'=>"Option",
     'category'=>"Category",
     'created'=>"Created Successfully",
-    'category_name'=>"Category Name"
+    'category_name'=>"Category Name",
+    'role'=>"Role"
 
 
 ];

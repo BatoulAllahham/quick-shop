@@ -6,7 +6,7 @@ return [
     'email'=>"البريد الالكتروني",
     'password'=>"كلمة المرور",
     'birth_date'=>"تاريخ الولادة",
-
+    'date_of_birth'=>"تاريخ الولادة",
     'company_name'=>"اسم المتجر",
     'address_description'=>"العنوان",
     'note'=>"ملاحظة",
@@ -28,5 +28,7 @@ return [
     'category'=>"الفئة",
     'crested'=>"أنشئ بنجاح",
     'category_name'=>"اسم الفئة",
+    'role'=>"الدور",
+
 
 ];
