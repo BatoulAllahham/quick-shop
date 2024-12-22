@@ -16,6 +16,9 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 class ProductOptionResource extends Resource
 {
     protected static ?string $model = ProductOption::class;
+    protected static ?string $navigationGroup = "products";
+
+    protected static ?int $navigationSort = 4;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 

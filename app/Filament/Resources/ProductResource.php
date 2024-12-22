@@ -59,7 +59,7 @@ class ProductResource extends Resource
                                 $set('category_id', null);
                             }),
                         Select::make('category_id')
-                            ->label(trans('app.store'))
+                            ->label(trans('app.category'))
                             ->required()
                             ->searchable()
                             ->options(function (callable $get) {
@@ -127,7 +127,7 @@ class ProductResource extends Resource
                     ->label(trans('app.category'))
                     ->searchable(),
                 TextColumn::make('name')
-                    ->label(trans('app.store'))
+                    ->label(trans('app.product'))
                     ->searchable(),
                 TextColumn::make('description')
                     ->label(trans('app.description'))
