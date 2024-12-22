@@ -6,6 +6,7 @@ return [
     'email'=>"البريد الالكتروني",
     'password'=>"كلمة المرور",
     'birth_date'=>"تاريخ الولادة",
+
     'company_name'=>"اسم المتجر",
     'address_description'=>"العنوان",
     'note'=>"ملاحظة",
@@ -25,6 +26,7 @@ return [
     'quantity'=>"الكمية",
     'option'=>"خيارات",
     'category'=>"الفئة",
-    'crested'=>"أنشئ بنجاح"
+    'crested'=>"أنشئ بنجاح",
+    'category_name'=>"اسم الفئة",
 
 ];

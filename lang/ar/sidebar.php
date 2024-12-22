@@ -6,11 +6,11 @@ return [
     'admin' => 'مشرف',
     'stores' => 'االمتاجر',
     'store' => 'المتجر',
-    'product_management'=>'إدارة المنتجات',
+    'products_management'=>'إدارة المنتجات',
     'main_category'=>'الفئة الرئيسية',
     'main_categories'=>'الفئات الرئيسية',
     'categories' => 'الفئات',
     'category' => 'الفئة',
     'products'=>'المنتجات',
-    'products'=>'المنتج',
+    'product'=>'المنتج',
 ];

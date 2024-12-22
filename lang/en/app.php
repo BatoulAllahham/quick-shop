@@ -25,8 +25,8 @@ return [
     'quantity'=>"Quantity",
     'option'=>"Option",
     'category'=>"Category",
-    'created'=>"Created Successfully"
-
+    'created'=>"Created Successfully",
+    'category_name'=>"Category Name"
 
 
 ];
