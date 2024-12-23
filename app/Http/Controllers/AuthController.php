@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CompletePersonalInfoRequest;
+use App\Http\Requests\LoginRequest;
+use App\Http\Requests\ResetPasswordRequest;
 use App\Http\Requests\SignUpRequest;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
@@ -22,5 +25,53 @@ class AuthController extends Controller
         ]);
     }
 
-  //  public function completePersonalInfo
+    public function login(LoginRequest $loginRequest): JsonResponse
+    {
+        if (auth()->attempt(['phone' => $loginRequest->phone, 'password' => $loginRequest->password])) {
+            $user = auth()->user();
+            $token = $user->createToken('login token');
+
+            return response()->json([
+                'message' => trans('app.login_success'),
+                'user' => $user,
+                'token' => $token
+            ]);
+        }
+        return response()->json([
+            'message' => trans('app.invalid_credentials'),
+        ], 401);
+    }
+
+
+    public function resetPassword(ResetPasswordRequest $resetPasswordRequest): JsonResponse
+    {
+        $user = User::where('phone', $resetPasswordRequest->phone)->first();
+        if ($user) {
+            $user->password = ($resetPasswordRequest->password);
+            $user->save();
+            return response()->json(['message' => 'Password reset successfully.'], 200);
+        }
+        return response()->json(['message' => 'User  not found.'], 404);
+    }
+
+    public function completePersonalInfo(CompletePersonalInfoRequest $completePersonalInfoRequest): JsonResponse
+    {
+        $user = auth()->user();
+        $user->name = $completePersonalInfoRequest->name;
+        $user->email = $completePersonalInfoRequest->email;
+
+        if ($completePersonalInfoRequest->has('birth_date')) {
+            $user->birth_date = $completePersonalInfoRequest->birth_date;
+        }
+        if ($completePersonalInfoRequest->hasFile('photo')) {
+
+            $path = $completePersonalInfoRequest->file('photo')->store('photos', 'public');
+            $user->photo = $path;
+        }
+        $user->save();
+
+        return response()->json(['message' => 'Personal information updated successfully.', 'user' => $user], 200);
+    }
+
+
 }
