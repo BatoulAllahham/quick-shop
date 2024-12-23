@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,3 +18,13 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+Route::prefix('auth')
+    ->controller(AuthController::class)
+    ->group(function () {
+        Route::post('/register','register')->name('auth.register');
+        Route::post('/login',  'login')->name('auth.login');
+        Route::post('/reset-password',  'resetPassword')->name('auth.resetPassword');
+        Route::post('/complete-personal-info', 'completePersonalInfo')->name('auth.completePersonalInfo')->middleware('auth:sanctum');
+});
+
