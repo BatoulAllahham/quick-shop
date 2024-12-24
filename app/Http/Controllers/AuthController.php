@@ -15,9 +15,9 @@ class AuthController extends Controller
     {
         $user = User::create([
             'phone' => $signUpRequest->phone,
-            'password' => $signUpRequest->password
+            'password' => bcypt($signUpRequest->password)
         ]);
-        $token = $user->createToken('register token');
+        $token = $user->createToken('register token')->plainTextToken;
         return response()->json([
             'message' => trans('app.created'),
             'user' => $user,
@@ -49,9 +49,9 @@ class AuthController extends Controller
         if ($user) {
             $user->password = ($resetPasswordRequest->password);
             $user->save();
-            return response()->json(['message' => 'Password reset successfully.'], 200);
+            return response()->json(['message' => trans('app.password_reset_successfully.')], 200);
         }
-        return response()->json(['message' => 'User  not found.'], 404);
+        return response()->json(['message' => trans('app.user_not_found.')], 404);
     }
 
     public function completePersonalInfo(CompletePersonalInfoRequest $completePersonalInfoRequest): JsonResponse
@@ -70,7 +70,7 @@ class AuthController extends Controller
         }
         $user->save();
 
-        return response()->json(['message' => 'Personal information updated successfully.', 'user' => $user], 200);
+        return response()->json(['message' => trans('app.personal_information_updated_successfully.'), 'user' => $user], 200);
     }
 
 
