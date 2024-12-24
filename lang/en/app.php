@@ -28,7 +28,24 @@ return [
     'category'=>"Category",
     'created'=>"Created Successfully",
     'category_name'=>"Category Name",
-    'role'=>"Role"
+    'role'=>"Role",
+
+
+    'phone_required'=>"Phone Required",
+    'phone_unique'=>"Must be unique",
+    'password_required'=>"Password Required",
+    'email_required'=>"Email Required",
+    'name_required'=>"Name Required",
+    'personal_image'=>"Personal Image",
+
+    'login_success'=>" Logged in Successfully",
+    'invalid_credentials'=>"Invalid Credential",
+    'password_reset_successfully'=>"Your password was reset successfully",
+    'user_not_found'=>"User not found",
+    'personal_information_updated_successfully'=>"Your information was updated successfully",
+
+
+
 
 
 ];

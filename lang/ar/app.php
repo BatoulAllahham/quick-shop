@@ -29,6 +29,13 @@ return [
     'crested'=>"أنشئ بنجاح",
     'category_name'=>"اسم الفئة",
     'role'=>"الدور",
+    'phone_required'=>"الرقم مطلوب",
+    'phone_unique'=>"الرقم مميز",
+    'password_required'=>"كلمة المرور مطلوبة",
+    'email_required'=>"الإيميل مطلوب",
+    'name_required'=>"الاسم مطلوب",
+    'personal_image'=>"الصورة الشخصية",
+
 
 
 ];
