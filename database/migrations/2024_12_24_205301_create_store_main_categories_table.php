@@ -4,20 +4,19 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     /**
      * Run the migrations.
      */
     public function up(): void
     {
-        Schema::create('product_options', function (Blueprint $table) {
+        Schema::create('store_main_categories', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('product_id')->index()->constrained('products');
-            $table->text('name');
-            $table->integer('quantity');
-            $table->float('price');
+            $table->foreignId('main_category_id')->constrained('main_categories');
+            $table->foreignId('store_id')->constrained('stores');
             $table->timestamps();
-            $table->softDeletes();
+
         });
     }
 
@@ -26,6 +25,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('table_product_options');
+        Schema::dropIfExists('store_main_categories');
     }
 };
