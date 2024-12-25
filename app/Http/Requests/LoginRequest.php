@@ -22,7 +22,7 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'phone' => 'required|unique:users,phone',
+            'phone' => 'required|string',
             'password' => 'required|string',
         ];
 
@@ -31,8 +31,8 @@ class LoginRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'phone.required' => trans('validation.required', ['attribute' => 'phone']),
-            'password.required' => trans('validation.required', ['attribute' => 'password']),
+            'phone.required' => trans('arr.phone_required'),
+            'password.required' => trans('app.password_required'),
         ];
     }
 }

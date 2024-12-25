@@ -8,6 +8,10 @@ use App\Http\Requests\ResetPasswordRequest;
 use App\Http\Requests\SignUpRequest;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Foundation\Validation\ValidatesRequests;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -15,9 +19,9 @@ class AuthController extends Controller
     {
         $user = User::create([
             'phone' => $signUpRequest->phone,
-            'password' => bcypt($signUpRequest->password)
+            'password' => Hash :: make ($signUpRequest->password),
         ]);
-        $token = $user->createToken('register token')->plainTextToken;
+        $token = $user->createToken('register token');
         return response()->json([
             'message' => trans('app.created'),
             'user' => $user,
@@ -72,6 +76,8 @@ class AuthController extends Controller
 
         return response()->json(['message' => trans('app.personal_information_updated_successfully.'), 'user' => $user], 200);
     }
+
+
 
 
 }

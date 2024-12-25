@@ -23,16 +23,16 @@ class SignUpRequest extends FormRequest
     {
         return [
             'phone' => 'required|unique:users,phone',
-            'password' => 'required|password',
+            'password' => 'required',
         ];
     }
 
     public function messages(): array
     {
         return [
-            'phone.required' => trans(''),
-            'phone.unique' => trans(''),
-            'password.required' => trans(''),
+            'phone.required' => trans('app.phone_required'),
+            'phone.unique' => trans('app.phone_unique'),
+            'password.required' => trans('app.password_required'),
         ];
     }
 }

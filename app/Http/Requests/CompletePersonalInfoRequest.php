@@ -28,4 +28,15 @@ class CompletePersonalInfoRequest extends FormRequest
             'photo'=>'image|mimes:jpeg,png,gif,jpg',
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'name.required' => trans('app.name_required'),
+            'email.required' => trans('app.email.required'),
+            'birth_date'=>trans('app.birth_date'),
+            'photo' => trans('app.personal_image'),
+        ];
+    }
+
 }

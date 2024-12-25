@@ -22,8 +22,17 @@ class ResetPasswordRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'phone' => 'required|unique:users,phone',
-            'password'=>'required'
+            'phone' => 'required|string',
+            'password'=>'required|string'
         ];
     }
+    public function messages(): array
+    {
+        return [
+            'phone.required' => trans('app.phone_required'),
+            'phone.unique' => trans('app.phone_unique'),
+            'password.required' => trans('app.password_required'),
+        ];
+    }
+
 }
