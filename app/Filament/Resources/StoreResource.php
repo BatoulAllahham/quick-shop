@@ -53,8 +53,8 @@ class StoreResource extends Resource
                             ->relationship('user')
                             ->columns(2)
                             ->schema([
-                                TextInput::make('name')
-                                    ->label(trans('app.name'))
+                                TextInput::make('first_name')
+                                    ->label(trans('app.first_name'))
                                     ->required()
                                     ->maxLength(255),
                                 TextInput::make('phone')
@@ -116,7 +116,7 @@ class StoreResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('company_name')
-                    ->label(trans("app.name"))
+                    ->label(trans("app.first_name"))
                     ->searchable(),
                 Tables\Columns\TextColumn::make('start_working_date')
                     ->label(trans("app.start_working_date"))
@@ -124,8 +124,6 @@ class StoreResource extends Resource
                 Tables\Columns\TextColumn::make('end_working_date')
                     ->label(trans("app.end_working_date"))
                     ->searchable(),
-//                Tables\Columns\TextColumn::make('latitude'),
-//                Tables\Columns\TextColumn::make('longitude'),
                 Tables\Columns\TextColumn::make('address_description')
                     ->label(trans("app.address_description"))
                     ->searchable(),
