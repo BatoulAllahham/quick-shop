@@ -46,7 +46,7 @@ class UserResource extends Resource
     {
         return $form
             ->schema([
-                TextInput::make('name')
+                TextInput::make('first_name')
                     ->label(trans('app.name'))
                     ->required()
                     ->maxLength(255),
@@ -77,7 +77,7 @@ class UserResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('name')
+                TextColumn::make('first_name')
                     ->label(trans('app.name'))
                     ->searchable(),
                 TextColumn::make('phone')
@@ -121,10 +121,10 @@ class UserResource extends Resource
         ];
     }
 
-    public static function getEloquentQuery(): Builder
-    {
-        return User::query()->where('role', Roles::ADMIN->value);
-    }
+//    public static function getEloquentQuery(): Builder
+//    {
+//        return User::query()->where('role', Roles::ADMIN->value);
+//    }
 
     public static function getPages(): array
     {
