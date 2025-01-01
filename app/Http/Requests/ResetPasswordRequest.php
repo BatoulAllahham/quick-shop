@@ -22,7 +22,7 @@ class ResetPasswordRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'phone' => 'required|string',
+            'phone' => 'required|exists:user,phone|string',
             'password'=>'required|string'
         ];
     }
