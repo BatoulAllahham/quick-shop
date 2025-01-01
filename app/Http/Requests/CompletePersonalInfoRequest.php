@@ -22,7 +22,9 @@ class CompletePersonalInfoRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required',
+            'first_name' => 'required | string',
+            'last_name' => 'required | string',
+            'address' => 'string',
             'email' => 'required|string',
             'birth_date'=>'date',
             'photo'=>'image|mimes:jpeg,png,gif,jpg',
@@ -32,7 +34,9 @@ class CompletePersonalInfoRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'name.required' => trans('app.name_required'),
+            'first_name.required' => trans('app.first_name.required'),
+            'last_name.required' => trans('app.last_name'),
+            'address'=>trans('app.address'),
             'email.required' => trans('app.email.required'),
             'birth_date'=>trans('app.birth_date'),
             'photo' => trans('app.personal_image'),
