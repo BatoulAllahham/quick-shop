@@ -8,9 +8,6 @@ use App\Http\Requests\ResetPasswordRequest;
 use App\Http\Requests\SignUpRequest;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
-use Illuminate\Foundation\Validation\ValidatesRequests;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
@@ -61,8 +58,13 @@ class AuthController extends Controller
     public function completePersonalInfo(CompletePersonalInfoRequest $completePersonalInfoRequest): JsonResponse
     {
         $user = auth()->user();
-        $user->name = $completePersonalInfoRequest->name;
+        $user->first_name = $completePersonalInfoRequest->first_name;
+        $user->last_name = $completePersonalInfoRequest->last_name;
         $user->email = $completePersonalInfoRequest->email;
+
+        if ($completePersonalInfoRequest->has('address')) {
+            $user->address = $completePersonalInfoRequest->address;
+        }
 
         if ($completePersonalInfoRequest->has('birth_date')) {
             $user->birth_date = $completePersonalInfoRequest->birth_date;
@@ -74,7 +76,7 @@ class AuthController extends Controller
         }
         $user->save();
 
-        return response()->json(['message' => trans('app.personal_information_updated_successfully.'), 'user' => $user], 200);
+        return response()->json(['message' => trans('app.personal_information_updated_successfully.'), 'user' => $user]);
     }
 
 
