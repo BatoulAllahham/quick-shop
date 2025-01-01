@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'name'=>"الاسم",
     'first_name' => "الاسم الأول",
     'last_name'=>"الاسم الأخير",
     'phone'=>"الرقم",
@@ -38,7 +39,7 @@ return [
     'personal_image'=>"الصورة الشخصية",
 
     'login_success'=>"تم تسجيل الدخول بنجاح",
-    'invalid_credentials'=>"Invalid Credential",
+    'invalid_credentials'=>"المعلومات المدخلة غير صحيحة",
     'password_reset_successfully'=>"تم تغيير كلمة المرور",
     'user_not_found'=>"المستخدم غير موجود",
     'personal_information_updated_successfully'=>"تم تحديث المعلومات الشخصية",

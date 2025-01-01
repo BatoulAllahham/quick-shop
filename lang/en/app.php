@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'name'=>"Name",
     'first_name' => "First Name",
     'last_name'=>"Last Name ",
     'phone'=>"Phone Number",
