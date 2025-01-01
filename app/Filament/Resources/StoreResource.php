@@ -54,7 +54,7 @@ class StoreResource extends Resource
                             ->columns(2)
                             ->schema([
                                 TextInput::make('first_name')
-                                    ->label(trans('app.first_name'))
+                                    ->label(trans('app.name'))
                                     ->required()
                                     ->maxLength(255),
                                 TextInput::make('phone')
@@ -116,7 +116,7 @@ class StoreResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('company_name')
-                    ->label(trans("app.first_name"))
+                    ->label(trans("app.name"))
                     ->searchable(),
                 Tables\Columns\TextColumn::make('start_working_date')
                     ->label(trans("app.start_working_date"))
