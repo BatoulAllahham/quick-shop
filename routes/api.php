@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\Controller;
 use App\Http\Controllers\SearchController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -20,42 +22,34 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-//Route::prefix('auth')
-//    ->controller(AuthController::class)
-//    ->group(function () {
-//        Route::post('/register','register')->name('auth.register');
-//        Route::post('/login',  'login')->name('auth.login');
-//        Route::post('/reset-password',  'resetPassword')->name('auth.resetPassword');
-//        Route::post('/complete-personal-info', 'completePersonalInfo')->name('auth.completePersonalInfo')->middleware('auth:sanctum');
-//});
+Route::prefix('auth')
+    ->as('auth.')
+    ->group(function () {
+        Route::post('/register', [AuthController::class, 'register'])->name('register');
+        Route::post('/login', [AuthController::class, 'login'])->name('login');
+        Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('resetPassword');
+
+        Route::middleware('auth:sanctum')->group(function () {
+            Route::post('/complete-personal-info', [AuthController::class, 'completePersonalInfo'])->name('completePersonalInfo');
+        });
+    });
+
+// Here you can add another routes to be inside auth:sanctum
+/*
+Route::controller(CategoryController::class)
+    ->prefix('categories')
+    ->as('categories.')
+    ->group(function () {
+        Route::post('/', 'index')->name('index')->middleware('auth:sanctum');
+    });
+*/
+
+Route::get('/search', [SearchController::class, 'search']);   // searching for a product or stores
+Route::get('/show/{id}', [Controller::class, 'show']);// showing the product details of the product
 
 
-//Route::prefix('auth')
-//    ->as('auth.')
-//    ->group(function () {
-//        Route::post('/register', 'register')->name('register');
-//        Route::post('/login', 'login')->name('login');
-//        Route::post('/reset-password', 'resetPassword')->name('resetPassword');
-//
-//        Route::middleware('auth:sanctum')
-//            ->group(function () {
-//                Route::controller(AuthController::class)
-//                    ->prefix('auth')
-//                    ->as('auth.')
-//                    ->group(function () {
-//                        Route::post('/complete-personal-info', 'completePersonalInfo')->name('completePersonalInfo');
-//                    });
-//
-//                // Here you can add another routes to be inside auth:sanctum
-//                /*
-//                Route::controller(CategoryController::class)
-//                    ->prefix('categories')
-//                    ->as('categories.')
-//                    ->group(function () {
-//                        Route::post('/', 'index')->name('index')->middleware('auth:sanctum');
-//                    });
-//                */
-//            });
-//    });
-
-Route::get('/search',[SearchController::class,'search']);
+Route::middleware('api_with_session')->group(function (){
+    Route::post('/cart/add', [CartController::class, 'addToCart']);
+    Route::get('/cart', [CartController::class, 'getCart']);
+    Route::post('/cart/remove', [CartController::class, 'removeFromCart']);
+});
