@@ -10,19 +10,15 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 
 
-
 class CartController extends Controller
 {
 
-    public function addToCart(Request $request) : JsonResponse
+    public function addToCart(Request $request): JsonResponse
     {
         Session::start();
         $product = Product::query()->findOrFail($request->product_id);
         $option = ProductOption::query()->findOrFail($request->id);
-
         $cart = session()->get('cart', []);
-
-        //this is the cart key
         $cartKey = $product->id . '-' . $option->id;
 
         //if the product is already in the cart, then just add one more to the quantity
@@ -42,29 +38,39 @@ class CartController extends Controller
             ];
         }
 
+        $option->quantity -= 1;
+        $option->save();
         session()->put('cart', $cart);
-
-        return response()->json(['message' => 'Added to the cart', 'cart' => $cart]);
+        return response()->json(['message' => 'Added to the cart']);
     }
-
 
 
     public function removeFromCart(Request $request): JsonResponse
     {
-        //get the current session
+        Session::start();
+        $product = Product::query()->findOrFail($request->product_id);
+        $option = ProductOption::query()->findOrFail($request->id);
         $cart = session()->get('cart', []);
-        $cartKey = $request->product_id . '-' . $request->id;
+        $cartKey = $product->id . '-' . $option->id;
 
-        //check if the product is in the cart,remove it if yes and update the cart
+        // Check if the product is in the cart
         if (isset($cart[$cartKey])) {
-            unset($cart[$cartKey]);
-            session()->put('cart', $cart);
-            return response()->json(['Product removed successfully'],200);
-        } else
-            return response()->json(['Product not found in the cart'],404);
+            // Decrease the quantity or remove the product if quantity is 1
+            if ($cart[$cartKey]['option']['quantity'] > 1) {
+                $cart[$cartKey]['option']['quantity']--;
+            } else {
+                unset($cart[$cartKey]);
+            }
+        }
+
+        $option->quantity += 1;
+        $option->save();
+        session()->put('cart', $cart);
+        return response()->json(['message' => 'Removed from the cart']);
     }
 
-    public function getCart() :JsonResponse
+
+    public function getCart(): JsonResponse
     {
         $cart = session('cart', []);
         return response()->json(session()->get('cart', 'Cart is empty'));
