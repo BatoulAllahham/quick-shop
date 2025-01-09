@@ -12,7 +12,7 @@ return new class extends Migration {
     {
         Schema::table('users', function (Blueprint $table) {
             // Rename 'name' to 'first_name'
-            $table->string('first_name')->nullable();
+            $table->string('first_name')->nullable()->after('id');
             $table->string('last_name')->nullable()->after('first_name');
             $table->string('address')->nullable()->after('phone');
         });
