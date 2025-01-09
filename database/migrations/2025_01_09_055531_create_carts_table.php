@@ -14,9 +14,10 @@ return new class extends Migration
         Schema::create('carts', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->index()->constrained('users');
+            $table->foreignId('product_id')->index()->constrained('products');
+            $table->foreignId('option_id')->index()->constrained('product_options');
+            $table->integer('quantity');
             $table->timestamps();
-
-
         });
     }
 
