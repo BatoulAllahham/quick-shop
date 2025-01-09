@@ -48,7 +48,7 @@ Route::get('/search', [SearchController::class, 'search']);   // searching for a
 Route::get('/show/{id}', [Controller::class, 'show']);// showing the product details of the product
 
 
-Route::middleware('api_with_session')->group(function (){
+Route::middleware('auth:sanctum')->group(function (){
     Route::post('/cart/add', [CartController::class, 'addToCart']);
     Route::get('/cart', [CartController::class, 'getCart']);
     Route::post('/cart/remove', [CartController::class, 'removeFromCart']);
