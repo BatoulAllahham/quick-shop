@@ -60,6 +60,10 @@ class User extends Authenticatable
 
     public function getNameAttribute(): string
     {
-        return $this->attributes['first_name'] ; // Ensure this returns a string
+        if ($this->attributes['first_name'])
+            return $this->attributes['first_name'];
+        elseif ($this->attributes['name'])
+            return $this->attributes['name'];
+        return "";
     }
 }
