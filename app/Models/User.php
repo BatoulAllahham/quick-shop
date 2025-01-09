@@ -6,7 +6,6 @@ use App\Enums\Roles;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -17,9 +16,11 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable, SoftDeletes;
 
     protected $fillable = [
-        'name',
+        'first_name',
+        'last_name',
         'email',
         'phone',
+        'address',
         'birth_date',
         'password',
         'image',
@@ -37,7 +38,6 @@ class User extends Authenticatable
         'role' => Roles::class,
     ];
 
-
     public function store(): BelongsTo
     {
         return $this->belongsTo(Store::class, 'user_id'); // This should reference the correct foreign key
@@ -50,14 +50,16 @@ class User extends Authenticatable
 
     public function orders(): HasMany
     {
-        return $this->hasMany(Order::class, '');
+        return $this->hasMany(Order::class, 'user_id'); // Specify the foreign key
     }
-
 
     public function favorites(): HasMany
     {
-        return $this->hasMany(Favourite::class);
+        return $this->hasMany(Favourite::class, 'user_id'); // Specify the foreign key
     }
 
-
+    public function getNameAttribute(): string
+    {
+        return $this->attributes['first_name'] ; // Ensure this returns a string
+    }
 }

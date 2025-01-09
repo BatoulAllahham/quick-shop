@@ -9,13 +9,18 @@ use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use function Laravel\Prompts\text;
 
 class ProductOptionResource extends Resource
 {
     protected static ?string $model = ProductOption::class;
+    protected static ?string $navigationGroup = "products";
+
+    protected static ?int $navigationSort = 4;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
@@ -31,13 +36,23 @@ class ProductOptionResource extends Resource
     {
         return $table
             ->columns([
-                //
+                TextColumn::make('product.name')
+                    ->label(trans('app.name'))
+                    ->searchable(),
+                TextColumn::make('name')
+                    ->label(trans('app.option')),
+                TextColumn::make('quantity')
+                    ->label(trans('app.quantity')),
+                TextColumn::make('price')
+                    ->label(trans('app.price'))
+
             ])
             ->filters([
                 //
             ])
             ->actions([
-                Tables\Actions\EditAction::make(),
+                Tables\Actions\EditAction::make()->label(''),
+                Tables\Actions\DeleteAction::make()->label(''),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([

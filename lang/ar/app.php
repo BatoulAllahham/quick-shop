@@ -1,11 +1,14 @@
 <?php
 
 return [
-    'name' => "الاسم",
+    'name'=>"الاسم",
+    'first_name' => "الاسم الأول",
+    'last_name'=>"الاسم الأخير",
     'phone'=>"الرقم",
     'email'=>"البريد الالكتروني",
     'password'=>"كلمة المرور",
     'birth_date'=>"تاريخ الولادة",
+    'date_of_birth'=>"تاريخ الولادة",
     'company_name'=>"اسم المتجر",
     'address_description'=>"العنوان",
     'note'=>"ملاحظة",
@@ -14,6 +17,33 @@ return [
     'latitude'=>"خط العرض",
     'longitude'=>"خط الطول",
     'start_working_date'=>"نفتح عند الساعة",
-    'end_working_date'=>"نغلق عند الساعة"
+    'end_working_date'=>"نغلق عند الساعة",
+    'store'=>"المتجر",
+    'stores'=>"المتاجر",
+    'products'=>"المنتجات",
+    'product'=>"المنتج",
+    'image'=>"الصورة",
+    'is_show'=>"متوافر",
+    'price'=>"السعر",
+    'quantity'=>"الكمية",
+    'option'=>"خيارات",
+    'category'=>"الفئة",
+    'crested'=>"أنشئ بنجاح",
+    'category_name'=>"اسم الفئة",
+    'role'=>"الدور",
+    'phone_required'=>"الرقم مطلوب",
+    'phone_unique'=>"الرقم مميز",
+    'password_required'=>"كلمة المرور مطلوبة",
+    'email_required'=>"الإيميل مطلوب",
+    'name_required'=>"الاسم مطلوب",
+    'personal_image'=>"الصورة الشخصية",
+
+    'login_success'=>"تم تسجيل الدخول بنجاح",
+    'invalid_credentials'=>"المعلومات المدخلة غير صحيحة",
+    'password_reset_successfully'=>"تم تغيير كلمة المرور",
+    'user_not_found'=>"المستخدم غير موجود",
+    'personal_information_updated_successfully'=>"تم تحديث المعلومات الشخصية",
+
+
 
 ];

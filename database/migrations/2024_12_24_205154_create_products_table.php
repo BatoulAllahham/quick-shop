@@ -11,11 +11,17 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('statuses', function (Blueprint $table) {
+        Schema::create('products', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('store_id')->index()->constrained('stores');
+            $table->foreignId('category_id')->index()->constrained('categories');
             $table->text('name');
+            $table->text('description');
+            $table->string('image');
+            $table->boolean("is_show");
             $table->timestamps();
             $table->softDeletes();
+
         });
     }
 
@@ -24,6 +30,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('table_status');
+        Schema::dropIfExists('products');
     }
 };
