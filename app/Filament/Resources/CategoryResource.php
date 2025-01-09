@@ -64,10 +64,10 @@ class CategoryResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('store.company_name')
-                    ->label("app.company_name")
+                    ->label(trans("app.company_name"))
                     ->searchable(),
                 TextColumn::make('name')
-                    ->label("app.name")
+                    ->label(trans("app.category_name"))
                     ->searchable(),
             ])
             ->filters([
