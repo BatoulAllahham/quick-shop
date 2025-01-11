@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SearchController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
@@ -19,11 +20,11 @@ Route::prefix('auth')
         });
     });
 
-Route::get('/search', [SearchController::class, 'search']);   // searching for a product or stores
-Route::get('/show/{id}', [Controller::class, 'show']);// showing the product details of the product
+Route::get('/search', [SearchController::class, 'search']);
+Route::post('product/show', [ProductController::class, 'show']);
 
 
-Route::middleware('api_with_session')->group(function () {
+Route::middleware('auth:sanctum')->group(function () {
     Route::post('/cart/add', [CartController::class, 'addToCart']);
     Route::get('/cart', [CartController::class, 'getCart']);
     Route::post('/cart/remove', [CartController::class, 'removeFromCart']);

@@ -13,11 +13,4 @@ class Controller extends BaseController
 {
     use AuthorizesRequests, ValidatesRequests;
 
-    public function show( $id) : JsonResponse
-    {
-        $product = Product::with('options')->find($id);
-        return response()->json($product);
-
-    }
-
 }
