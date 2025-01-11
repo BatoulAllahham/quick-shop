@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AddressController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
@@ -46,4 +47,17 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get('/', 'index');
             Route::post('/store', 'store');
         });
+
+    Route::controller(AddressController::class)
+        ->prefix('address')
+        ->as('address.')
+        ->group(function (){
+            Route::get('/', 'index');
+            Route::post('/store', 'store');
+            Route::post('/update/{id}', 'update');
+            Route::post('/destroy/{id}', 'destroy');
+        });
+
+
+
 });
