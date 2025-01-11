@@ -2,12 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\AddressRequest;
 use App\Http\Requests\CompletePersonalInfoRequest;
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\ResetPasswordRequest;
 use App\Http\Requests\SignUpRequest;
+use App\Models\Address;
 use App\Models\User;
+use http\Env\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
@@ -77,6 +81,14 @@ class AuthController extends Controller
         $user->save();
 
         return response()->json(['message' => trans('app.personal_information_updated_successfully.'), 'user' => $user]);
+    }
+
+    public function addAddress(AddressRequest $addressRequest) : JsonResponse
+    {
+        $data = $addressRequest->validated();
+        $data['user_id'] = Auth::id();
+        $address = Address::create($data);
+        return response()->json(['message'=>'Added successfully','address'=>$address],201);
     }
 
 
