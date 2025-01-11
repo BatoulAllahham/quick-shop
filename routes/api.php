@@ -1,26 +1,13 @@
 <?php
 
 use App\Http\Controllers\CartController;
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SearchController;
-use Illuminate\Http\Request;
+use App\Http\Controllers\StoreController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "api" middleware group. Make something great!
-|
-*/
-
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
-});
 
 Route::prefix('auth')
     ->as('auth.')
@@ -34,22 +21,29 @@ Route::prefix('auth')
         });
     });
 
-// Here you can add another routes to be inside auth:sanctum
-/*
-Route::controller(CategoryController::class)
-    ->prefix('categories')
-    ->as('categories.')
-    ->group(function () {
-        Route::post('/', 'index')->name('index')->middleware('auth:sanctum');
-    });
-*/
+Route::middleware('auth:sanctum')->group(function () {
+    Route::controller(StoreController::class)
+        ->prefix('store')
+        ->as('store.')
+        ->group(function () {
+            Route::get('/', 'index');
+            Route::post('/show', 'show');
+        });
+    Route::controller(CategoryController::class)
+        ->prefix('category')
+        ->as('category.')
+        ->group(function () {
+            Route::get('/', 'index');
+        });
 
-Route::get('/search', [SearchController::class, 'search']);   // searching for a product or stores
-Route::get('/show/{id}', [Controller::class, 'show']);// showing the product details of the product
+    Route::get('/search', [SearchController::class, 'search']);
+    Route::post('product/show', [ProductController::class, 'show']);
 
-
-Route::middleware('auth:sanctum')->group(function (){
-    Route::post('/cart/add', [CartController::class, 'addToCart']);
-    Route::get('/cart', [CartController::class, 'getCart']);
-    Route::post('/cart/remove', [CartController::class, 'removeFromCart']);
+    Route::controller(CartController::class)
+        ->prefix('cart')
+        ->as('cart.')
+        ->group(function (){
+            Route::get('/', 'index');
+            Route::post('/store', 'store');
+        });
 });

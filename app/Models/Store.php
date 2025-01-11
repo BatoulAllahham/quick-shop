@@ -32,7 +32,7 @@ class Store extends Model
 
     public function user() : BelongsTo
     {
-        return $this->belongsTo(User::class, 'user_id'); // Ensure the correct foreign key is referenced
+        return $this->belongsTo(User::class, 'user_id');
     }
     public function mainCategories() : BelongsToMany
     {
@@ -47,5 +47,10 @@ class Store extends Model
     public function products() : HasMany
     {
         return $this->hasMany(Product::class, 'store_id');
+    }
+
+    public function getMainCategoriesStringAttribute()
+    {
+        return implode('| ', $this->mainCategories->pluck('name')->toArray());
     }
 }

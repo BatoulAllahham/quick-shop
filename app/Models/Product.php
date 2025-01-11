@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Storage;
 use Spatie\Translatable\HasTranslations;
 
 class Product extends Model
@@ -37,6 +38,11 @@ class Product extends Model
     public function options(): HasMany
     {
         return $this->hasMany(ProductOption::class, 'product_id');
+    }
+
+    public function getImageAttribute()
+    {
+        return config('app.url') . Storage::url($this->attributes['image']);
     }
 
 }

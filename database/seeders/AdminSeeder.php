@@ -14,7 +14,8 @@ class AdminSeeder extends Seeder
     public function run(): void
     {
         User::create([
-            'name' => 'admin',
+            'first_name' => 'admin',
+            'last_name' => 'admin',
             'phone' => '+963959948896',
             'email' => 'admin@admin.com',
             'birth_date'=>'2003-05-15 11:00:00',
