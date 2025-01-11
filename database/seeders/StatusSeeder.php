@@ -14,9 +14,9 @@ class StatusSeeder extends Seeder
     public function run(): void
     {
         $statuses = [
+            ['name'=>'pending'],
             ['name'=>'canceled'],
             ['name'=>'accepted'],
-            ['name'=>'pending'],
             ['name'=>'being-prepared'],
             ['name'=>'out-to-delivery'],
             ['name'=>'delivered'],
