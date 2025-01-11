@@ -12,7 +12,8 @@ class AddressController extends Controller
 {
     public function index(): JsonResponse
     {
-        $addresses = Address::query()->get()->all();
+        $userId = auth()->id();
+        $addresses = Address::where('user_id',$userId);
         return response()->json([
             'addresses' => AddressResource::collection($addresses)
         ]);
