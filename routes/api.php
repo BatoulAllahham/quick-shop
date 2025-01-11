@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\CartController;
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\StoreController;
@@ -28,6 +28,12 @@ Route::middleware('auth:sanctum')->group(function () {
         ->group(function () {
             Route::get('/', 'index');
             Route::post('/show', 'show');
+        });
+    Route::controller(CategoryController::class)
+        ->prefix('category')
+        ->as('category.')
+        ->group(function () {
+            Route::get('/', 'index');
         });
 
     Route::get('/search', [SearchController::class, 'search']);

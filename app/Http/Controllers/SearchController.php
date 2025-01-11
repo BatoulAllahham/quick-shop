@@ -16,6 +16,7 @@ class SearchController extends Controller
     {
         $input = $request->input('input_data');
         $products = Product::query()
+            ->where('is_show', true)
             ->whereAny(['name', 'description'], 'LIKE', "%$input%")
             ->orWhereHas('category', fn(Builder $query) => $query->whereAny(['name'], 'LIKE', "%$input%"))
             ->with(['store', 'category'])
