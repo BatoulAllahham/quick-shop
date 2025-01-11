@@ -20,6 +20,7 @@ class OrderController extends Controller
     //creating an order
     public function store(OrderRequest $orderRequest) : JsonResponse
     {
+        // TODO update order process
         $order_data = $orderRequest->validated();
         $order = Order::create([
             'user_id'=>Auth::id(),
