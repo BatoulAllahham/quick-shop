@@ -12,7 +12,7 @@ class Address extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
-        'user_id', 'latitude', 'longitude',
+        'user_id', 'latitude', 'longitude','note'
     ];
 
     public function user(): BelongsTo
