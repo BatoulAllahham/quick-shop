@@ -83,13 +83,7 @@ class AuthController extends Controller
         return response()->json(['message' => trans('app.personal_information_updated_successfully.'), 'user' => $user]);
     }
 
-    public function addAddress(AddressRequest $addressRequest) : JsonResponse
-    {
-        $data = $addressRequest->validated();
-        $data['user_id'] = Auth::id();
-        $address = Address::create($data);
-        return response()->json(['message'=>'Added successfully','address'=>$address],201);
-    }
+
 
 
 
