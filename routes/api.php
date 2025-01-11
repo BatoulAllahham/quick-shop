@@ -39,8 +39,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/search', [SearchController::class, 'search']);
     Route::post('product/show', [ProductController::class, 'show']);
 
-
-    Route::post('/cart/add', [CartController::class, 'addToCart']);
-    Route::get('/cart', [CartController::class, 'getCart']);
-    Route::post('/cart/remove', [CartController::class, 'removeFromCart']);
+    Route::controller(CartController::class)
+        ->prefix('cart')
+        ->as('cart.')
+        ->group(function (){
+            Route::get('/', 'index');
+            Route::post('/store', 'store');
+        });
 });

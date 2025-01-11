@@ -18,12 +18,12 @@ class Cart extends Model
         return $this->belongsTo(User::class,'user_id');
     }
 
-    public function products() : BelongsTo
+    public function product() : BelongsTo
     {
         return $this->belongsTo(Product::class , 'product_id');
     }
 
-    public function productOptions() : BelongsTo
+    public function productOption() : BelongsTo
     {
         return $this->belongsTo(ProductOption::class , 'option_id');
     }
