@@ -48,4 +48,9 @@ class Store extends Model
     {
         return $this->hasMany(Product::class, 'store_id');
     }
+
+    public function getMainCategoriesStringAttribute()
+    {
+        return implode('| ', $this->mainCategories->pluck('name')->toArray());
+    }
 }

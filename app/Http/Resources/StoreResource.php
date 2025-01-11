@@ -20,6 +20,7 @@ class StoreResource extends JsonResource
             'latitude' => $this->latitude,
             'longitude' => $this->longitude,
             'address_description' => $this->address_description,
+            'categories' => $this->main_categories_string
         ];
     }
 }

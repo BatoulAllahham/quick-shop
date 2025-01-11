@@ -4,6 +4,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SearchController;
+use App\Http\Controllers\StoreController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 
@@ -20,11 +21,19 @@ Route::prefix('auth')
         });
     });
 
-Route::get('/search', [SearchController::class, 'search']);
-Route::post('product/show', [ProductController::class, 'show']);
-
-
 Route::middleware('auth:sanctum')->group(function () {
+    Route::controller(StoreController::class)
+        ->prefix('store')
+        ->as('store.')
+        ->group(function () {
+            Route::get('/', 'index');
+            Route::post('/show', 'show');
+        });
+
+    Route::get('/search', [SearchController::class, 'search']);
+    Route::post('product/show', [ProductController::class, 'show']);
+
+
     Route::post('/cart/add', [CartController::class, 'addToCart']);
     Route::get('/cart', [CartController::class, 'getCart']);
     Route::post('/cart/remove', [CartController::class, 'removeFromCart']);
