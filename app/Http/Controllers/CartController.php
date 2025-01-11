@@ -2,78 +2,114 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Cart;
 use App\Models\Product;
+use App\Models\User;
 use App\Models\ProductOption;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Auth;
+use Mockery\Exception;
 
 
 class CartController extends Controller
 {
-
     public function addToCart(Request $request): JsonResponse
     {
-        Session::start();
-        $product = Product::query()->findOrFail($request->product_id);
-        $option = ProductOption::query()->findOrFail($request->id);
-        $cart = session()->get('cart', []);
-        $cartKey = $product->id . '-' . $option->id;
-
-        //if the product is already in the cart, then just add one more to the quantity
-        if (isset($cart[$cartKey])) {
-            $cart[$cartKey]['option']['quantity']++;
-        } else {
-            //if the product and its option are not in the cart, add them
-            $cart[$cartKey] = [
-                "name" => $product->name,
-                "description" => $product->description,
-                "image" => $product->image,
-                "option" => [
-                    "name" => $option->name,
-                    "quantity" => 1, // Initialize quantity to 1
-                    "price" => $option->price
-                ]
-            ];
+        $data = $request->validate([
+            'product_id' => 'required|exists:products,id',
+            'option_id' => 'required|exists:product_options,id',
+            'quantity' => 'required|integer'
+        ]);
+        try {
+            /** @var \App\Models\User $user */
+            $user = Auth::user();
+            $product = Product::query()->findOrFail($data['product_id']);
+            $option = ProductOption::query()->findOrFail($data['option_id']);
+            if (!$user) {
+                return response()->json(['error' => 'Unauthenticated'], 401);
+            }
+            $userId = $user->id;
+            $cartItem = Cart::query()->where('user_id', $userId)
+                ->where('product_id', $product->id)
+                ->where('option_id', $option->id)
+                ->first();
+            if ($cartItem) {
+                $cartItem->quantity += $data['quantity'];
+                $cartItem->save();
+            } else {
+                $cartItem = Cart::create([
+                    'user_id' => $userId,
+                    'product_id' => $product->id,
+                    'option_id' => $option->id,
+                    'quantity' => $data['quantity'],
+                ]);
+            }
+            $option->quantity -= $data['quantity'];
+            $option->save();
+            return response()->json(['message' => 'Product added to cart successfully', 'cart' => $cartItem], 200);
+        } catch (\Exception $exception) {
+            {
+                return response()->json(['error' => 'An error occurred while adding to cart'], 500);
+            }
         }
-
-        $option->quantity -= 1;
-        $option->save();
-        session()->put('cart', $cart);
-        return response()->json(['message' => 'Added to the cart']);
     }
 
 
     public function removeFromCart(Request $request): JsonResponse
     {
-        Session::start();
-        $product = Product::query()->findOrFail($request->product_id);
-        $option = ProductOption::query()->findOrFail($request->id);
-        $cart = session()->get('cart', []);
-        $cartKey = $product->id . '-' . $option->id;
+        try {
+            $data = $request->validate([
+                'product_id' => 'required|exists:products,id',
+                'option_id' => 'required|exists:product_options,id',
+                'quantity' => 'nullable|integer|min:1',
+            ]);
 
-        // Check if the product is in the cart
-        if (isset($cart[$cartKey])) {
-            // Decrease the quantity or remove the product if quantity is 1
-            if ($cart[$cartKey]['option']['quantity'] > 1) {
-                $cart[$cartKey]['option']['quantity']--;
-            } else {
-                unset($cart[$cartKey]);
+
+            /** @var \App\Models\User $user */
+            $user = Auth::user();
+            if (!$user) {
+                return response()->json(['error' => 'Unauthenticated'], 401);
             }
+            $userId = $user->id;
+            $product = Product::query()->findOrFail($data['product_id']);
+            $option = ProductOption::query()->findOrFail($data['option_id']);
+
+
+            $cartItem = Cart::where('product_id', $product->id)
+                ->where('option_id', $option->id)
+                ->where('user_id', $userId)
+                ->first();
+
+            if ($cartItem) {
+
+                $decreaseQuantity = $data['quantity'] ?? 1;
+                if ($cartItem->quantity > $decreaseQuantity) {
+                    $cartItem->quantity -= $decreaseQuantity;
+                    $cartItem->save();
+                } else {
+                    $cartItem->delete();
+                }
+                $option->quantity += $decreaseQuantity;
+                $option->save();
+
+                return response()->json(['message' => 'Removed from the cart successfully', 'cart' => $cartItem]);
+            } else {
+                return response()->json(['error' => 'Product not found in cart'], 404);
+            }
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'An error occurred while removing from cart'], 500);
         }
-
-        $option->quantity += 1;
-        $option->save();
-        session()->put('cart', $cart);
-        return response()->json(['message' => 'Removed from the cart']);
     }
 
 
-    public function getCart(): JsonResponse
-    {
-        $cart = session('cart', []);
-        return response()->json(session()->get('cart', 'Cart is empty'));
-    }
+
+
 
 }
+
+
+
+
+
+
