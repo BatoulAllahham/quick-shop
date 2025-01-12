@@ -3,40 +3,52 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\FavoriteProductRequest;
+use App\Http\Resources\FavoriteResource;
 use App\Models\FavouriteProduct;
-use http\Env\Response;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Auth;
-use Mockery\Exception;
+
 
 
 class FavoriteController extends Controller
+
 {
-    public function addToFavorite(FavoriteProductRequest $favoriteProductRequest): JsonResponse
+
+
+    public function index():JsonResponse
     {
-        try {
-            /** @var \App\Models\User $user */
-            $user = Auth::user();
-            if(!$user)
-                return response()->json(['error'=>'Not Authenticated']);
+        $userId = auth()->id();
+
+        $favoriteProducts = FavouriteProduct::query()
+            ->with('user','product')
+            ->get();
+        return response()->json([
+            'favorite_products'=>FavoriteResource::collection($favoriteProducts)
+        ]);
+
+    }
+
+    public function store(FavoriteProductRequest $favoriteProductRequest): JsonResponse
+    {
+            $userId = \auth()->id();
+
             $favorite_product = FavouriteProduct::query()
                 ->where('product_id', $favoriteProductRequest->product_id)
-                ->where('user_id', $user->id)
+                ->where('user_id', $userId)
                 ->first();
             if ($favorite_product)
                 return response()->json(['message' => 'Already added to favorite list']);
 
             FavouriteProduct::create([
-                'user_id' =>$user->id,
+                'user_id' =>$userId,
                 'product_id' => $favoriteProductRequest->product_id
             ]);
-            return response()->json(['message' => 'Successfully added to favorite list'],201);
-        }catch (Exception $exception)
-        {
-            return response()->json(['error'=>'An error occured'. $exception->getMessage()]);
-        }
-
+            return response()->json([
+                'status'=>true,
+                'message'=>trans('app.added to favorite products')
+            ]);
 
 
     }
+
+
 }

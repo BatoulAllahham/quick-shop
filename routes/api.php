@@ -3,6 +3,7 @@
 use App\Http\Controllers\AddressController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SearchController;
@@ -65,6 +66,13 @@ Route::middleware('auth:sanctum')->group(function () {
         ->group(function (){
             Route::post('/','index');
             Route::post('/order/store','store');
+        });
+    Route::controller(FavoriteController::class)
+        ->prefix('favorite')
+        ->as('favorite.')
+        ->group(function (){
+            Route::post('/','index');
+            Route::post('/favorite/store','store');
         });
 
 
