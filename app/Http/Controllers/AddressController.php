@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\AddressRequest;
+use App\Http\Requests\UpdateAddressRequest;
 use App\Http\Resources\AddressResource;
 use App\Models\Address;
 use Illuminate\Http\JsonResponse;
@@ -45,12 +46,11 @@ class AddressController extends Controller
             ->first();
         $address->latitude = $addressRequest->latitude;
         $address->longitude = $addressRequest->longitude;
-        if ($addressRequest->has('note'))
-            $address->note = $addressRequest->note;
+        $address->note = $addressRequest->note;
         $address->save();
         return response()->json([
             'status' => true,
-            'address'=>$address,
+            'address' => $address,
             'message' => trans('app.updated')
         ]);
 

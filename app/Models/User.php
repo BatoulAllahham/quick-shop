@@ -55,7 +55,7 @@ class User extends Authenticatable
 
     public function favorites(): HasMany
     {
-        return $this->hasMany(Favourite::class, 'user_id'); // Specify the foreign key
+        return $this->hasMany(FavouriteProduct::class, 'user_id'); // Specify the foreign key
     }
 
     public function getNameAttribute(): string
