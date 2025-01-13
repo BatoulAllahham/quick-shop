@@ -39,6 +39,14 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get('/', 'index');
         });
 
+    Route::controller(ProductController::class)
+        ->prefix('product')
+        ->as('product.')
+        ->group(function () {
+            Route::get('/', 'index');
+        });
+
+
     Route::get('/search', [SearchController::class, 'search']);
     Route::post('product/show', [ProductController::class, 'show']);
 
