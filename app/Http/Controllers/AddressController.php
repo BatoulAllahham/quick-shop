@@ -13,7 +13,7 @@ class AddressController extends Controller
     public function index(): JsonResponse
     {
         $userId = auth()->id();
-        $addresses = Address::where('user_id', $userId);
+        $addresses = Address::where('user_id', $userId)->get();
         return response()->json([
             'addresses' => AddressResource::collection($addresses)
         ]);
@@ -45,10 +45,12 @@ class AddressController extends Controller
             ->first();
         $address->latitude = $addressRequest->latitude;
         $address->longitude = $addressRequest->longitude;
-        $address->note = $addressRequest->note;
+        if ($addressRequest->has('note'))
+            $address->note = $addressRequest->note;
         $address->save();
         return response()->json([
             'status' => true,
+            'address'=>$address,
             'message' => trans('app.updated')
         ]);
 
