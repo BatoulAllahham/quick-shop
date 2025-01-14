@@ -2,16 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\AddressRequest;
 use App\Http\Requests\CompletePersonalInfoRequest;
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\ResetPasswordRequest;
 use App\Http\Requests\SignUpRequest;
-use App\Models\Address;
 use App\Models\User;
-use http\Env\Request;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
@@ -20,12 +16,12 @@ class AuthController extends Controller
     {
         $user = User::create([
             'phone' => $signUpRequest->phone,
-            'password' => Hash :: make ($signUpRequest->password),
+            'password' => Hash:: make($signUpRequest->password),
         ]);
         $token = $user->createToken('register token');
         return response()->json([
             'message' => trans('app.created'),
-           // 'user' => $user,
+            // 'user' => $user,
             'token' => $token
         ]);
     }
@@ -38,7 +34,7 @@ class AuthController extends Controller
 
             return response()->json([
                 'message' => trans('app.login_success'),
-               // 'user' => $user,
+                // 'user' => $user,
                 'token' => $token
             ]);
         }
@@ -81,13 +77,9 @@ class AuthController extends Controller
         $user->save();
 
         return response()->json(['message' => trans('app.personal_information_updated_successfully.'),
-           // 'user' => $user
+            // 'user' => $user
         ]);
     }
-
-
-
-
 
 
 }
