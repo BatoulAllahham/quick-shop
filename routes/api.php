@@ -21,6 +21,7 @@ Route::prefix('auth')
 
         Route::middleware('auth:sanctum')->group(function () {
             Route::post('/complete-personal-info', [AuthController::class, 'completePersonalInfo'])->name('completePersonalInfo');
+            Route::get('/logout', [AuthController::class, 'logout']);
         });
     });
 
