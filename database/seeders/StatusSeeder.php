@@ -14,12 +14,12 @@ class StatusSeeder extends Seeder
     public function run(): void
     {
         $statuses = [
-            ['name'=>'pending'],
-            ['name'=>'canceled'],
-            ['name'=>'accepted'],
-            ['name'=>'being-prepared'],
-            ['name'=>'out-to-delivery'],
-            ['name'=>'delivered'],
+            ['name' => 'pending'],
+            ['name' => 'canceled'],
+            ['name' => 'accepted'],
+            ['name' => 'being-prepared'],
+            ['name' => 'out-to-delivery'],
+            ['name' => 'delivered'],
 
         ];
         foreach ($statuses as $status)

@@ -23,6 +23,7 @@ class ProductResource extends JsonResource
             'store_id' => $this->store_id,
             'store_name' => $this->store?->company_name,
             'image' => $this->image,
+            'is_favorite' => $this->favorites->where('user_id', auth()->id()),
         ];
     }
 }
