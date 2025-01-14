@@ -16,11 +16,14 @@ class OrderProductResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            //'name'=>$this->name,
+            'product_id' => $this->product_id,
+            'product_option_id' => $this->product_option_id,
+            'name' => $this->product?->name,
+            'option_name' => $this->option?->name,
             'price' => $this->price,
             'quantity' => $this->quantity,
             'note' => $this->note,
-
+            'total' => $this->price * $this->quantity,
         ];
     }
 }

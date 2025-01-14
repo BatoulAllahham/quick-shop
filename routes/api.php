@@ -78,8 +78,8 @@ Route::middleware('auth:sanctum')->group(function () {
         ->prefix('order')
         ->as('order.')
         ->group(function () {
-            Route::post('/', 'index');
-            Route::post('/order/store', 'store');
+            Route::get('/', 'index');
+            Route::post('/store', 'store');
         });
 
     Route::controller(FavoriteController::class)

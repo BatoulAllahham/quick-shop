@@ -16,6 +16,8 @@ class CartResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'store_id' => $this->store_id,
+            'store' => new StoreResource($this->store),
             'quantity' => $this->quantity,
             'product' => new ProductResource($this->product),
             'product_option' => new ProductOptionResource($this->productOption),

@@ -22,13 +22,8 @@ class OrderRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'user_id' => 'required|exists:users,id',
             'address_id' => 'required|exists:addresses,id',
-            'store_id' => 'required|exists:stores,id',
-            'product_id' => 'required|exists:products,id',
-
-
-
+            "note" => 'nullable'
         ];
     }
 }
