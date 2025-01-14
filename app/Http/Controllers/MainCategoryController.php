@@ -12,10 +12,8 @@ class MainCategoryController extends Controller
     {
         $mainCategories = MainCategory::all();
         return response()->json([
-            'main categories' => MainCategoryResource::collection($mainCategories),
+            'main_categories' => MainCategoryResource::collection($mainCategories),
             'status' => true,
         ]);
     }
-
-
 }

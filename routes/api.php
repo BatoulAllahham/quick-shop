@@ -29,7 +29,6 @@ Route::middleware('auth:sanctum')->group(function () {
         ->prefix('main-category')
         ->group(function () {
             Route::get('/', 'index');
-            Route::post('/show', 'show');
         });
 
     Route::controller(StoreController::class)
