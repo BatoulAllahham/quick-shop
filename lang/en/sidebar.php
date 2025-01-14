@@ -13,4 +13,6 @@ return [
     'category'=>'Category',
     'products'=>'Products',
     'product'=>'Product',
+    'customers'=>'Customers',
+    'orders'=>'Orders',
 ];

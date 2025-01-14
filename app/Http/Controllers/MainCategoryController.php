@@ -2,9 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\MainCategoryRequest;
 use App\Http\Resources\MainCategoryResource;
-use App\Http\Resources\StoreResource;
 use App\Models\MainCategory;
 use Illuminate\Http\JsonResponse;
 
