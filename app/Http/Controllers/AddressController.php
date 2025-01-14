@@ -50,7 +50,7 @@ class AddressController extends Controller
         $address->save();
         return response()->json([
             'status' => true,
-            'address' => $address,
+//            'address' => $address,
             'message' => trans('app.updated')
         ]);
 

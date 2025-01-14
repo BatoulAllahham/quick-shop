@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Resources\MainCategoryResource;
+use App\Models\MainCategory;
+use Illuminate\Http\JsonResponse;
+
+class MainCategoryController extends Controller
+{
+    public function index():JsonResponse
+    {
+        $mainCategories = MainCategory::all();
+        return response()->json([
+            'main categories' => MainCategoryResource::collection($mainCategories),
+            'status' => true,
+        ]);
+    }
+
+
+}

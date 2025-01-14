@@ -54,7 +54,7 @@ class OrderController extends Controller
             'store_id' => $store->id,
             'total_price' => $orderPrice,
             'commission' => $orderCommission,
-            'status_id'=>1
+            'status_id'=>1 //how to update the status and get it correctly
         ]);
         $order->save();
         foreach ($cartProducts  as $cartItem){
