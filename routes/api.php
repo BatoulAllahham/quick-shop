@@ -1,7 +1,10 @@
 <?php
 
+use App\Http\Controllers\AddressController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\StoreController;
@@ -36,6 +39,14 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get('/', 'index');
         });
 
+    Route::controller(ProductController::class)
+        ->prefix('product')
+        ->as('product.')
+        ->group(function () {
+            Route::get('/', 'index');
+        });
+
+
     Route::get('/search', [SearchController::class, 'search']);
     Route::post('product/show', [ProductController::class, 'show']);
 
@@ -46,4 +57,32 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get('/', 'index');
             Route::post('/store', 'store');
         });
+
+    Route::controller(AddressController::class)
+        ->prefix('address')
+        ->as('address.')
+        ->group(function (){
+            Route::get('/', 'index');
+            Route::post('/store', 'store');
+            Route::post('/update/{id}', 'update');
+            Route::post('/destroy/{id}', 'destroy');
+        });
+
+    Route::controller(OrderController::class)
+        ->prefix('order')
+        ->as('order.')
+        ->group(function (){
+            Route::post('/','index');
+            Route::post('/order/store','store');
+        });
+    Route::controller(FavoriteController::class)
+        ->prefix('favorite')
+        ->as('favorite.')
+        ->group(function (){
+            Route::post('/','index');
+            Route::post('/favorite/store','store');
+        });
+
+
+
 });

@@ -11,7 +11,7 @@ class Cart extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id', 'product_id', 'option_id','quantity'];
+    protected $fillable = ['user_id', 'product_id', 'option_id','quantity','note'];
 
     public function user() : BelongsTo
     {
