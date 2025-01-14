@@ -18,10 +18,9 @@ class AuthController extends Controller
             'phone' => $signUpRequest->phone,
             'password' => Hash:: make($signUpRequest->password),
         ]);
-        $token = $user->createToken('register token');
+        $token = $user->createToken('register token')->plainTextToken;
         return response()->json([
             'message' => trans('app.created'),
-            // 'user' => $user,
             'token' => $token
         ]);
     }
@@ -30,11 +29,10 @@ class AuthController extends Controller
     {
         if (auth()->attempt(['phone' => $loginRequest->phone, 'password' => $loginRequest->password])) {
             $user = auth()->user();
-            $token = $user->createToken('login token');
+            $token = $user->createToken('login token')->plainTextToken;
 
             return response()->json([
                 'message' => trans('app.login_success'),
-                // 'user' => $user,
                 'token' => $token
             ]);
         }
@@ -78,6 +76,15 @@ class AuthController extends Controller
 
         return response()->json(['message' => trans('app.personal_information_updated_successfully.'),
             // 'user' => $user
+        ]);
+    }
+
+    public function logout()
+    {
+        auth()->user()->tokens()->delete();
+        return response()->json([
+            'message' => trans('app.personal_information_updated_successfully.'),
+            'status' => true
         ]);
     }
 
