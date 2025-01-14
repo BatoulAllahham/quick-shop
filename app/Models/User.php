@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Enums\Roles;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -19,6 +18,7 @@ class User extends Authenticatable
         'first_name',
         'last_name',
         'email',
+        'role',
         'phone',
         'address',
         'birth_date',
@@ -35,7 +35,7 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
-        'role' => Roles::class,
+//        'role' => Roles::class,
     ];
 
     public function store(): BelongsTo

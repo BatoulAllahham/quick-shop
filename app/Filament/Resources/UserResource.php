@@ -121,10 +121,10 @@ class UserResource extends Resource
         ];
     }
 
-//    public static function getEloquentQuery(): Builder
-//    {
-//        return User::query()->where('role', Roles::ADMIN->value);
-//    }
+    public static function getEloquentQuery(): Builder
+    {
+        return User::query()->where('role', Roles::ADMIN->value);
+    }
 
     public static function getPages(): array
     {

@@ -4,9 +4,13 @@ namespace App\Filament\Resources;
 
 
 use App\Enums\Roles;
+use App\Filament\Resources\CustomerResource\Pages\CreateCustomer;
+use App\Filament\Resources\CustomerResource\Pages\EditCustomer;
+use App\Filament\Resources\CustomerResource\Pages\ListCustomers;
 use App\Filament\Resources\UserResource\Pages;
 use App\Models\User;
 use Filament\Forms;
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
@@ -29,25 +33,45 @@ class CustomerResource extends Resource
 
     public static function getNavigationLabel(): string
     {
-        return trans('sidebar.users');
+        return trans('sidebar.customers');
     }
 
     public static function getPluralLabel(): ?string
     {
-        return trans('sidebar.users');
+        return trans('sidebar.customers');
     }
 
     public static function getModelLabel(): string
     {
-        return trans('sidebar.user');
+        return trans('sidebar.customer');
     }
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-
-
+                Forms\Components\Section::make()
+                    ->schema([
+                        TextInput::make('first_name')
+                            ->required(),
+                        TextInput::make('last_name')
+                            ->required(),
+                        TextInput::make('email')
+                            ->required()
+                            ->email()
+                            ->unique(ignoreRecord: true),
+                        TextInput::make('phone')
+                            ->required()
+                            ->unique(ignoreRecord: true),
+                        TextInput::make('password')
+                            ->required()
+                        ->visibleOn(['create']),
+                        DatePicker::make('birth_date')
+                            ->required(),
+                        FileUpload::make('image')
+                            ->disk('public'),
+                    ])
+                    ->columns(2)
             ]);
     }
 
@@ -55,29 +79,29 @@ class CustomerResource extends Resource
     {
         return $table
             ->columns([
-//                TextColumn::make('first_name')
-//                    ->label(trans('app.name'))
-//                    ->searchable(),
-//                TextColumn::make('last_name')
-//                    ->label(trans('app.name'))
-//                    ->searchable(),
-//                TextColumn::make('phone')
-//                    ->label(trans('app.phone'))
-//                    ->searchable(),
-//                TextColumn::make('email')
-//                    ->label(trans('app.email'))
-//                    ->searchable(),
-//                TextColumn::make('role')
-//                    ->label(trans('app.role'))
-//                    ->searchable(),
-//                TextColumn::make('birth_date')
-//                    ->date()
-//                    ->sortable()
-//                    ->label(trans('app.date_of_birth')),
-//                ImageColumn::make('image')
-//                    ->label(trans('app.image'))
-//                    ->disk('public')
-//                    ->circular(),
+                TextColumn::make('first_name')
+                    ->label(trans('app.first_name'))
+                    ->searchable(),
+                TextColumn::make('last_name')
+                    ->label(trans('app.last_name'))
+                    ->searchable(),
+                TextColumn::make('phone')
+                    ->label(trans('app.phone'))
+                    ->searchable(),
+                TextColumn::make('email')
+                    ->label(trans('app.email'))
+                    ->searchable(),
+                TextColumn::make('role')
+                    ->label(trans('app.role'))
+                    ->searchable(),
+                TextColumn::make('birth_date')
+                    ->date()
+                    ->sortable()
+                    ->label(trans('app.date_of_birth')),
+                ImageColumn::make('image')
+                    ->label(trans('app.image'))
+                    ->disk('public')
+                    ->circular(),
             ])
             ->filters([
                 //
@@ -110,9 +134,9 @@ class CustomerResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListUsers::route('/'),
-            'create' => Pages\CreateUser::route('/create'),
-            'edit' => Pages\EditUser::route('/{record}/edit'),
+            'index' => ListCustomers::route('/'),
+            'create' => CreateCustomer::route('/create'),
+            'edit' => EditCustomer::route('/{record}/edit'),
         ];
     }
 }

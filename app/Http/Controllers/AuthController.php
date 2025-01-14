@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Roles;
 use App\Http\Requests\CompletePersonalInfoRequest;
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\ResetPasswordRequest;
@@ -16,6 +17,7 @@ class AuthController extends Controller
     {
         $user = User::create([
             'phone' => $signUpRequest->phone,
+            'role' => Roles::CUSTOMER->value,
             'password' => Hash:: make($signUpRequest->password),
         ]);
         $token = $user->createToken('register token')->plainTextToken;
