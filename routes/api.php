@@ -79,8 +79,8 @@ Route::middleware('auth:sanctum')->group(function () {
         ->prefix('favorite')
         ->as('favorite.')
         ->group(function () {
-            Route::post('/', 'index');
-            Route::post('/favorite/store', 'store');
+            Route::get('/', 'index');
+            Route::post('/store', 'store');
         });
 
 

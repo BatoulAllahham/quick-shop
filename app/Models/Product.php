@@ -40,6 +40,12 @@ class Product extends Model
         return $this->hasMany(ProductOption::class, 'product_id');
     }
 
+    public function favorites(): HasMany
+    {
+        return $this->hasMany(FavouriteProduct::class, 'product_id');
+    }
+
+
     public function getImageAttribute()
     {
         return config('app.url') . Storage::url($this->attributes['image']);

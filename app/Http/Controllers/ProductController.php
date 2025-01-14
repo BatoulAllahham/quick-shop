@@ -13,10 +13,10 @@ class ProductController extends Controller
 
     public function index(): JsonResponse
     {
-        $products = Product::all();
+        $products = Product::query()->with(['favorites'])->get();
         return response()->json([
-            'products'=>ProductResource::collection($products),
-            'status'=>true
+            'products' => ProductResource::collection($products),
+            'status' => true
         ]);
     }
 
