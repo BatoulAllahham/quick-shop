@@ -25,7 +25,7 @@ class AuthController extends Controller
         $token = $user->createToken('register token');
         return response()->json([
             'message' => trans('app.created'),
-            'user' => $user,
+           // 'user' => $user,
             'token' => $token
         ]);
     }
@@ -38,7 +38,7 @@ class AuthController extends Controller
 
             return response()->json([
                 'message' => trans('app.login_success'),
-                'user' => $user,
+               // 'user' => $user,
                 'token' => $token
             ]);
         }
@@ -80,7 +80,9 @@ class AuthController extends Controller
         }
         $user->save();
 
-        return response()->json(['message' => trans('app.personal_information_updated_successfully.'), 'user' => $user]);
+        return response()->json(['message' => trans('app.personal_information_updated_successfully.'),
+           // 'user' => $user
+        ]);
     }
 
 

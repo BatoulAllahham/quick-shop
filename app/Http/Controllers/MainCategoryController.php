@@ -19,17 +19,5 @@ class MainCategoryController extends Controller
         ]);
     }
 
-    public function show(MainCategoryRequest $mainCategoryRequest) : JsonResponse
-    {
-        $mainCategory = MainCategory::query()->find($mainCategoryRequest->id);
-        $stores =   $mainCategory->stores;
-        return response()->json([
-            'stores'=> StoreResource::collection($stores)
-        ]);
-
-    }
-
-
-
 
 }
