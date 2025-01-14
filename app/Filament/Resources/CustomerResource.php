@@ -2,18 +2,20 @@
 
 namespace App\Filament\Resources;
 
-use App\Filament\Resources\CustomerResource\Pages;
-use App\Filament\Resources\CustomerResource\RelationManagers;
-use App\Models\Customer;
-use App\Models\Store;
+
+use App\Enums\Roles;
+use App\Filament\Resources\UserResource\Pages;
 use App\Models\User;
 use Filament\Forms;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class CustomerResource extends Resource
 {
@@ -21,7 +23,7 @@ class CustomerResource extends Resource
 
     protected static ?string $navigationGroup = "users";
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 1;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
@@ -44,43 +46,47 @@ class CustomerResource extends Resource
     {
         return $form
             ->schema([
-                //
+
+
             ]);
     }
 
     public static function table(Table $table): Table
     {
         return $table
-            ->columns(components: [
-                Tables\Columns\TextColumn::make('first_name')
-                    ->label(trans("app.first_name"))
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('last_name')
-                    ->label(trans("app.last_name"))
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('email')
-                    ->label(trans("app.email")),
-                Tables\Columns\TextColumn::make('phone')
-                    ->label(trans("app.phone")),
-                Tables\Columns\TextColumn::make('birth_date')
-                    ->label(trans("app.birth_date"))
-                    ->sortable(),
-                Tables\Columns\ImageColumn::make('profile_image')
-                    ->label(trans("app.image"))
-                    ->disk('public')
-                    ->circular(),
+            ->columns([
+//                TextColumn::make('first_name')
+//                    ->label(trans('app.name'))
+//                    ->searchable(),
+//                TextColumn::make('last_name')
+//                    ->label(trans('app.name'))
+//                    ->searchable(),
+//                TextColumn::make('phone')
+//                    ->label(trans('app.phone'))
+//                    ->searchable(),
+//                TextColumn::make('email')
+//                    ->label(trans('app.email'))
+//                    ->searchable(),
+//                TextColumn::make('role')
+//                    ->label(trans('app.role'))
+//                    ->searchable(),
+//                TextColumn::make('birth_date')
+//                    ->date()
+//                    ->sortable()
+//                    ->label(trans('app.date_of_birth')),
+//                ImageColumn::make('image')
+//                    ->label(trans('app.image'))
+//                    ->disk('public')
+//                    ->circular(),
             ])
             ->filters([
-                Tables\Filters\Filter::make('user_id')
-                ->label('app.name')
-                ->query(function (Builder $query){
-                    $query->where('role','customer');
-                })
-
+                //
             ])
             ->actions([
-                Tables\Actions\EditAction::make(),
+                Tables\Actions\DeleteAction::make()
+                    ->label(''),
                 Tables\Actions\EditAction::make()
+                    ->label(''),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
@@ -96,12 +102,17 @@ class CustomerResource extends Resource
         ];
     }
 
+    public static function getEloquentQuery(): Builder
+    {
+        return User::query()->where('role', Roles::CUSTOMER->value);
+    }
+
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListCustomers::route('/'),
-            'create' => Pages\CreateCustomer::route('/create'),
-            'edit' => Pages\EditCustomer::route('/{record}/edit'),
+            'index' => Pages\ListUsers::route('/'),
+            'create' => Pages\CreateUser::route('/create'),
+            'edit' => Pages\EditUser::route('/{record}/edit'),
         ];
     }
 }

@@ -8,9 +8,9 @@ use Illuminate\Http\JsonResponse;
 
 class CategoryController extends Controller
 {
-    public function index(): JsonResponse
+    public function index($store_id): JsonResponse
     {
-        $categories = Category::all();
+        $categories = Category::query()->where('store_id',$store_id)->get(); //to show the categories of a specific store
         return response()->json([
             'stores' => CategoryResource::collection($categories),
             'status' => true,

@@ -11,9 +11,9 @@ use Illuminate\Http\JsonResponse;
 class ProductController extends Controller
 {
 
-    public function index(): JsonResponse
+    public function index($category_id): JsonResponse
     {
-        $products = Product::all();
+        $products = Product::query()->where('category_id',$category_id)->get();//show the products of a specific category
         return response()->json([
             'products'=>ProductResource::collection($products),
             'status'=>true

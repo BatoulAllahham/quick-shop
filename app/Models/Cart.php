@@ -11,21 +11,26 @@ class Cart extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id', 'product_id', 'option_id','quantity','note'];
+    protected $fillable = ['user_id', 'store_id', 'product_id', 'option_id', 'quantity', 'note'];
 
-    public function user() : BelongsTo
+    public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class,'user_id');
+        return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function product() : BelongsTo
+    public function store(): BelongsTo
     {
-        return $this->belongsTo(Product::class , 'product_id');
+        return $this->belongsTo(Store::class, 'store_id');
     }
 
-    public function productOption() : BelongsTo
+    public function product(): BelongsTo
     {
-        return $this->belongsTo(ProductOption::class , 'option_id');
+        return $this->belongsTo(Product::class, 'product_id');
+    }
+
+    public function productOption(): BelongsTo
+    {
+        return $this->belongsTo(ProductOption::class, 'option_id');
     }
 
 

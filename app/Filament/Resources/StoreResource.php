@@ -101,7 +101,9 @@ class StoreResource extends Resource
                             ->label(trans('app.address_description')),
                         Forms\Components\TextInput::make('commission')
                             ->required()
-                            ->label(trans('app.commission')),
+                            ->label(trans('app.commission'))
+                            ->minValue(1)
+                            ->maxValue(100),
                         Forms\Components\Select::make('main_category')
                             ->relationship('mainCategories')
                             ->options(MainCategory::query()->get()->pluck('name', 'id')->toArray())

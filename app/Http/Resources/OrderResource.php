@@ -18,11 +18,14 @@ class OrderResource extends JsonResource
             'id' => $this->id,
             'user_id' => $this->user_id,
             'store_id' => $this->store_id,
+            'store' => new StoreResource($this->store),
             'address_id' => $this->address_id,
-            'status_is'=>$this->status_is,
-            'total'=>$this->total,
-            'commission'=>$this->commission,
-            'order_products'=>OrderProductResource::collection($this->whenLoaded('orderProducts'))
-            ];
+            'address' => new AddressResource($this->address),
+            'status_id' => $this->status_id,
+            'status_name' => $this->status?->name,
+            'total' => $this->total,
+            'commission' => $this->commission,
+            'order_products' => OrderProductResource::collection($this->orderProducts)
+        ];
     }
 }

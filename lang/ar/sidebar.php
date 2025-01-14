@@ -13,4 +13,6 @@ return [
     'category' => 'الفئة',
     'products'=>'المنتجات',
     'product'=>'المنتج',
+    'users'=>'المستخدمين',
+    'orders'=>'الطلبات'
 ];

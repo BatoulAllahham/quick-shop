@@ -2,63 +2,51 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\AddressIdRequest;
 use App\Http\Requests\AddressRequest;
 use App\Http\Requests\UpdateAddressRequest;
 use App\Http\Resources\AddressResource;
 use App\Models\Address;
 use Illuminate\Http\JsonResponse;
 
-
 class AddressController extends Controller
 {
     public function index(): JsonResponse
     {
         $userId = auth()->id();
-        $addresses = Address::where('user_id', $userId)->get();
+        $addresses = Address::query()->where('user_id', $userId)->get();
         return response()->json([
-            'addresses' => AddressResource::collection($addresses)
+            'addresses' => AddressResource::collection($addresses),
+            'status' => true,
+            'message' => trans('app.done')
         ]);
     }
 
     public function store(AddressRequest $addressRequest): JsonResponse
     {
+        $payload = $addressRequest->all();
         $userId = auth()->id();
-        $address = Address::create([
-            'user_id' => $userId,
-            'latitude' => $addressRequest->latitude,
-            'longitude' => $addressRequest->longitude,
-            'note' => $addressRequest->note ?? null
-        ]);
-        $address->save();
+        $payload['user_id'] = $userId;
+        Address::create($payload);
         return response()->json([
             'status' => true,
             'message' => trans('app.added'),
         ]);
     }
 
-
-    public function update(AddressRequest $addressRequest, $id): JsonResponse
+    public function update(UpdateAddressRequest $addressRequest): JsonResponse
     {
-        $userId = auth()->id();
-        $address = Address::query()
-            ->where('user_id', $userId)
-            ->where('id', $id)
-            ->first();
-        $address->latitude = $addressRequest->latitude;
-        $address->longitude = $addressRequest->longitude;
-        $address->note = $addressRequest->note;
-        $address->save();
+        $address = Address::find($addressRequest->address_id);
+        $address->update($addressRequest->all());
         return response()->json([
             'status' => true,
-            'address' => $address,
             'message' => trans('app.updated')
         ]);
-
     }
 
-    public function destroy($id): JsonResponse
+    public function destroy(AddressIdRequest $addressIdRequest): JsonResponse
     {
-        $address = Address::query()->findOrFail($id);
+        $address = Address::query()->find($addressIdRequest->address_id);
         $address->delete();
         return response()->json([
             'status' => true,
