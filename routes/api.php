@@ -8,9 +8,9 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\StoreController;
+use App\Http\Controllers\MainCategoryController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
-
 
 Route::prefix('auth')
     ->as('auth.')
@@ -25,6 +25,13 @@ Route::prefix('auth')
     });
 
 Route::middleware('auth:sanctum')->group(function () {
+    Route::controller(MainCategoryController::class)
+        ->prefix('main-category')
+        ->group(function () {
+            Route::get('/', 'index');
+            Route::post('/show', 'show');
+        });
+
     Route::controller(StoreController::class)
         ->prefix('store')
         ->as('store.')
@@ -32,20 +39,20 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get('/', 'index');
             Route::post('/show', 'show');
         });
+
     Route::controller(CategoryController::class)
         ->prefix('category')
         ->as('category.')
         ->group(function () {
-            Route::get('/', 'index');
+            Route::get('/{id}', 'index');  //show the categories of a specific store
         });
 
     Route::controller(ProductController::class)
         ->prefix('product')
         ->as('product.')
         ->group(function () {
-            Route::get('/', 'index');
+            Route::get('/{id }', 'index');   //show the products of a specific category
         });
-
 
     Route::get('/search', [SearchController::class, 'search']);
     Route::post('product/show', [ProductController::class, 'show']);
@@ -53,7 +60,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::controller(CartController::class)
         ->prefix('cart')
         ->as('cart.')
-        ->group(function (){
+        ->group(function () {
             Route::get('/', 'index');
             Route::post('/store', 'store');
         });
@@ -61,7 +68,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::controller(AddressController::class)
         ->prefix('address')
         ->as('address.')
-        ->group(function (){
+        ->group(function () {
             Route::get('/', 'index');
             Route::post('/store', 'store');
             Route::post('/update/{id}', 'update');
@@ -71,18 +78,16 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::controller(OrderController::class)
         ->prefix('order')
         ->as('order.')
-        ->group(function (){
-            Route::post('/','index');
-            Route::post('/order/store','store');
+        ->group(function () {
+            Route::post('/', 'index');
+            Route::post('/order/store', 'store');
         });
+
     Route::controller(FavoriteController::class)
         ->prefix('favorite')
         ->as('favorite.')
-        ->group(function (){
-            Route::post('/','index');
-            Route::post('/favorite/store','store');
+        ->group(function () {
+            Route::post('/', 'index');
+            Route::post('/favorite/store', 'store');
         });
-
-
-
 });
