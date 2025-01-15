@@ -44,6 +44,13 @@ return [
     'user_not_found'=>"المستخدم غير موجود",
     'personal_information_updated_successfully'=>"تم تحديث المعلومات الشخصية",
 
+    'orders'=>'الطلبات',
+    'order'=>'الطلب',
+    'status'=>'الحالة',
+    'total'=>'السعر',
+    'categories'=>'الفئة',
+    'customer'=>'الزبون',
+    'customers'=>'الزبائن',
 
 
 ];
