@@ -45,4 +45,12 @@ return [
     'password_reset_successfully'=>"Your password was reset successfully",
     'user_not_found'=>"User not found",
     'personal_information_updated_successfully'=>"Your information was updated successfully",
+
+    'orders'=>'Orders',
+    'order'=>'Order',
+    'status'=>'Status',
+    'total'=>'Price',
+    'categories'=>'Categories',
+    'customer'=>'Customer',
+    'customers'=>'Customers',
 ];
